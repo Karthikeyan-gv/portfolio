@@ -1,0 +1,329 @@
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+
+/**
+ * Lightweight animated role switcher cycling smoothly with GPU-only
+ * opacity + translate3d transitions (zero layout reflow or zoom lag).
+ */
+function AnimatedRoleText({ roles, active }) {
+  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState('visible');
+
+  useEffect(() => {
+    if (!active || !roles?.length || roles.length < 2) return undefined;
+
+    let switchTimerId = null;
+    const intervalId = window.setInterval(() => {
+      setPhase('exiting');
+      switchTimerId = window.setTimeout(() => {
+        setIndex((prev) => (prev + 1) % roles.length);
+        setPhase('entering');
+        window.requestAnimationFrame(() => {
+          setPhase('visible');
+        });
+      }, 260);
+    }, 2600);
+
+    return () => {
+      window.clearInterval(intervalId);
+      if (switchTimerId) window.clearTimeout(switchTimerId);
+    };
+  }, [active, roles]);
+
+  const currentRole = roles?.[index] || '';
+
+  return (
+    <p
+      aria-live="polite"
+      className="inline-flex min-h-[1.6rem] items-center justify-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.2em] text-white uppercase sm:text-sm sm:tracking-[0.26em]"
+    >
+      <span
+        aria-hidden="true"
+        className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"
+      />
+      <span
+        className="inline-block transition-[opacity,transform] duration-300 ease-out"
+        style={{
+          opacity: phase === 'visible' ? 1 : 0,
+          transform:
+            phase === 'exiting'
+              ? 'translate3d(0, -8px, 0)'
+              : phase === 'entering'
+                ? 'translate3d(0, 8px, 0)'
+                : 'translate3d(0, 0, 0)',
+        }}
+      >
+        {currentRole}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Smoothly expands or collapses a wordmark substring during the intro sequence.
+ * Once the intro finishes, observers disconnect and expanded segments settle to width:auto
+ * so browser zooming triggers zero layout re-measurement or transition lag.
+ */
+function ExpandableSegment({
+  text,
+  expanded,
+  settled = false,
+  collapseOnly = false,
+  allowOverflowWhenExpanded = false,
+  outerStyle = {},
+  innerClassName = '',
+  glowClassName = '',
+  durationMs = 620,
+}) {
+  const innerRef = useRef(null);
+  const [measuredWidth, setMeasuredWidth] = useState(null);
+
+  useLayoutEffect(() => {
+    if (settled) return undefined;
+    const el = innerRef.current;
+    if (!el) return undefined;
+
+    const updateWidth = () => {
+      setMeasuredWidth(el.scrollWidth);
+    };
+
+    updateWidth();
+
+    let observer;
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(updateWidth);
+      observer.observe(el);
+    }
+
+    return () => {
+      observer?.disconnect();
+    };
+  }, [settled, text]);
+
+  if (settled && !expanded) {
+    return null;
+  }
+
+  const targetWidth = settled
+    ? 'auto'
+    : expanded
+      ? measuredWidth !== null
+        ? `${measuredWidth}px`
+        : 'auto'
+      : '0px';
+
+  return (
+    <span
+      className={`inline-block align-middle ${
+        allowOverflowWhenExpanded && expanded ? 'overflow-visible' : 'overflow-hidden'
+      }`}
+      style={{
+        width: targetWidth,
+        opacity: collapseOnly ? 1 : expanded ? 1 : 0,
+        transition: settled
+          ? 'none'
+          : collapseOnly
+            ? `width ${durationMs}ms cubic-bezier(0.4, 0, 0.2, 1)`
+            : `width ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${Math.round(
+                durationMs * 0.7
+              )}ms ease, transform ${durationMs}ms cubic-bezier(0.22, 1, 0.36, 1)`,
+        ...outerStyle,
+      }}
+    >
+      <span
+        ref={innerRef}
+        className={`relative inline-block whitespace-nowrap ${innerClassName}`}
+      >
+        {glowClassName && (
+          <span
+            aria-hidden="true"
+            className={`pointer-events-none absolute inset-0 select-none ${glowClassName}`}
+          >
+            {text}
+          </span>
+        )}
+        <span className="relative">{text}</span>
+      </span>
+    </span>
+  );
+}
+
+/**
+ * Homepage Hero featuring the KARTHIKEYAN central wordmark
+ * and the 4-stage intro choreography:
+ * 1. ARTIST pans forward along Z-axis in vivid yellow
+ * 2. IST flickers and fades out while ART remains
+ * 3. K and HIKEYAN appear in pure white at both ends of yellow ART
+ * 4. ART smoothly transitions to pure white -> final KARTHIKEYAN wordmark
+ */
+export function HeroSection({
+  fontsReady,
+  introStage,
+  isVisible = true,
+  greeting,
+  roleTitle,
+  roles,
+  tagline,
+}) {
+  const showISTTrack =
+    introStage === 'idle' || introStage === 'artist' || introStage === 'flicker';
+  const isFlickeringIST = introStage === 'flicker';
+  const showNameEdges = introStage === 'reveal' || introStage === 'complete';
+  const isArtYellow = introStage !== 'complete';
+  const heroReady = introStage === 'complete';
+
+  return (
+    <section
+      id="home"
+      aria-hidden={!isVisible}
+      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-4 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-8 sm:py-24 lg:px-12 ${
+        isVisible
+          ? 'opacity-100 scale-100'
+          : 'pointer-events-none opacity-0 scale-[0.97]'
+      }`}
+    >
+      {/* Central atmospheric halo behind the name (pure radial gradient, zero blur filter) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-88"
+        style={{
+          background: isArtYellow
+            ? 'radial-gradient(ellipse at center, rgba(255, 224, 20, 0.14) 0%, rgba(139, 92, 246, 0.1) 42%, transparent 72%)'
+            : 'radial-gradient(ellipse at center, rgba(168, 85, 247, 0.18) 0%, rgba(88, 28, 135, 0.08) 45%, transparent 72%)',
+        }}
+      />
+
+      {/* Optical centerpiece with 3D perspective active only during Z-axis intro */}
+      <div
+        className="relative flex w-full max-w-6xl flex-col items-center text-center"
+        style={introStage !== 'complete' ? { perspective: '1000px' } : undefined}
+      >
+        {/* Wordmark block with left-aligned plain category-style greeting above KARTHIKEYAN */}
+        <div className="inline-flex max-w-full flex-col items-start">
+          {greeting && (
+            <p
+              className={`mb-2 pl-0.5 font-sans text-sm font-medium tracking-[0.12em] text-violet-200 transition-[opacity,transform] duration-500 ease-out sm:mb-3 sm:text-base ${
+                heroReady
+                  ? 'translate-y-0 opacity-100'
+                  : '-translate-y-2 opacity-0 pointer-events-none'
+              }`}
+            >
+              {greeting}
+            </p>
+          )}
+
+          {/* Central KARTHIKEYAN wordmark with Z-axis ARTIST -> ART -> KARTHIKEYAN morph */}
+          <h1
+            aria-label="KARTHIKEYAN"
+            className={`relative flex max-w-full cursor-default items-center justify-center font-display font-extrabold uppercase select-none whitespace-nowrap ${
+              !fontsReady ? 'opacity-0' : ''
+            } ${
+              fontsReady && introStage !== 'complete' ? 'animate-artist-z-pan' : ''
+            }`}
+            style={{
+              fontSize: 'clamp(1.48rem, 7.5vw, 7rem)',
+              lineHeight: 1.05,
+              letterSpacing: '-0.025em',
+            }}
+          >
+            <span aria-hidden="true" className="inline-flex items-center justify-center">
+              {/* Leading "K" in pure white */}
+              <ExpandableSegment
+                text="K"
+                expanded={showNameEdges}
+                settled={heroReady}
+                durationMs={620}
+                innerClassName="text-white"
+                outerStyle={{
+                  transform: showNameEdges ? 'translateX(0px)' : 'translateX(12px)',
+                }}
+              />
+
+              {/* Persistent "ART" anchor: vivid yellow during intro, transitions to pure white at final */}
+              <span className="relative inline-block">
+                {isArtYellow && (
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 select-none text-[#ffe600] opacity-55 blur-[8px]"
+                  >
+                    ART
+                  </span>
+                )}
+                <span
+                  className={`relative transition-colors duration-500 ease-out ${
+                    isArtYellow ? 'text-[#ffe600]' : 'text-white'
+                  }`}
+                >
+                  ART
+                </span>
+              </span>
+
+              {/* Trailing "HIKEYAN" in pure white */}
+              <ExpandableSegment
+                text="HIKEYAN"
+                expanded={showNameEdges}
+                settled={heroReady}
+                durationMs={620}
+                innerClassName="text-white"
+                outerStyle={{
+                  transform: showNameEdges ? 'translateX(0px)' : 'translateX(-12px)',
+                }}
+              />
+
+              {/* Trailing "IST" of initial ARTIST: flickers & fades out with unclipped glow, then collapses */}
+              <ExpandableSegment
+                text="IST"
+                expanded={showISTTrack}
+                settled={heroReady}
+                collapseOnly
+                allowOverflowWhenExpanded
+                durationMs={260}
+                glowClassName="text-[#ffe600] blur-[8px] opacity-55"
+                innerClassName={`text-[#ffe600] ${
+                  isFlickeringIST ? 'animate-ist-flicker' : ''
+                } ${!showISTTrack ? 'opacity-0' : ''}`}
+              />
+            </span>
+          </h1>
+        </div>
+
+        {/* Subtle geometric violet hairline accent */}
+        <div
+          aria-hidden="true"
+          className={`mt-5 flex items-center justify-center gap-2.5 transition-opacity duration-500 sm:mt-8 sm:gap-3 md:mt-9 ${
+            heroReady ? 'w-36 opacity-100 sm:w-56 md:w-64' : 'w-10 opacity-0'
+          }`}
+        >
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-violet-400/60" />
+          <span className="h-1.5 w-1.5 rotate-45 border border-violet-300/80 bg-violet-500/40" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-violet-400/60" />
+        </div>
+
+        {/* Animated roles / roleTitle & optional tagline */}
+        {(roles?.length > 0 || roleTitle || tagline) && (
+          <div
+            className={`mt-5 max-w-xl px-2 transition-[opacity,transform] duration-500 sm:mt-7 sm:max-w-2xl ${
+              heroReady
+                ? 'translate-y-0 opacity-100'
+                : 'translate-y-4 opacity-0 pointer-events-none'
+            }`}
+          >
+            {roles?.length > 0 ? (
+              <AnimatedRoleText roles={roles} active={heroReady && isVisible} />
+            ) : (
+              roleTitle && (
+                <p className="font-mono text-[11px] font-medium tracking-[0.2em] text-white uppercase sm:text-sm sm:tracking-[0.26em]">
+                  {roleTitle}
+                </p>
+              )
+            )}
+            {tagline && (
+              <p className="mt-2.5 text-xs leading-relaxed text-white sm:mt-3 sm:text-base">
+                {tagline}
+              </p>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
