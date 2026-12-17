@@ -156,6 +156,8 @@ export function HeroSection({
   introStage,
   isVisible = true,
   hero,
+  mobileAction,
+  onNavigate,
 }) {
   const { greeting, name, intro, roleTitle, roles, tagline } = hero || {};
   const prefix = intro?.prefix ?? 'K';
@@ -175,7 +177,7 @@ export function HeroSection({
     <section
       id="home"
       aria-hidden={!isVisible}
-      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-4 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-8 sm:py-24 lg:px-12 ${
+      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-10 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-12 sm:py-24 lg:px-12 ${
         isVisible
           ? 'opacity-100 scale-100'
           : 'pointer-events-none opacity-0 scale-[0.97]'
@@ -214,13 +216,12 @@ export function HeroSection({
           {/* Central wordmark with Z-axis ARTIST -> ART -> KARTHIKEYAN morph */}
           <h1
             aria-label={fullName}
-            className={`relative flex max-w-full cursor-default items-center justify-center font-display font-extrabold uppercase select-none whitespace-nowrap ${
+            className={`relative flex max-w-full cursor-default items-center justify-center font-display text-[clamp(1.18rem,5.9vw,2.65rem)] font-extrabold uppercase select-none whitespace-nowrap md:text-[clamp(1.48rem,7.5vw,7rem)] ${
               !fontsReady ? 'opacity-0' : ''
             } ${
               fontsReady && introStage !== 'complete' ? 'animate-artist-z-pan' : ''
             }`}
             style={{
-              fontSize: 'clamp(1.48rem, 7.5vw, 7rem)',
               lineHeight: 1.05,
               letterSpacing: '-0.025em',
             }}
@@ -320,6 +321,23 @@ export function HeroSection({
               <p className="mt-2.5 text-xs leading-relaxed text-white sm:mt-3 sm:text-base">
                 {tagline}
               </p>
+            )}
+
+            {/* Mobile-only centered Resume CTA below the rotating tagline */}
+            {mobileAction && (
+              <div className="mt-6 flex justify-center md:hidden">
+                <a
+                  href={`#${mobileAction.id}`}
+                  tabIndex={heroReady && isVisible ? 0 : -1}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate?.(mobileAction.id);
+                  }}
+                  className="rounded-full border border-violet-400/50 bg-violet-500/24 px-6 py-2.5 font-mono text-xs font-medium tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/75 hover:bg-violet-500/38 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                >
+                  {mobileAction.shortLabel || mobileAction.title}
+                </a>
+              </div>
             )}
           </div>
         )}

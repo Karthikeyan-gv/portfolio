@@ -26,29 +26,77 @@ export const portfolioData = {
   },
 
   navigation: {
-    mobileExploreLabel: 'Explore Portfolio',
-    mobileOpenLabel: 'Sections',
-    mobileCloseLabel: 'Close',
     /**
      * Master section registry controlling order, numbering, titles, and nav placement:
      * - placement: 'home' | 'dock' | 'top'
+     * - mobileSlot (for 'dock' items on mobile): 'left-top' | 'left-bottom' | 'right-top' | 'right-bottom' | 'bottom-left' | 'bottom-right'
      */
     sections: [
       { id: 'home', index: '01', title: 'Home', shortLabel: 'Home', placement: 'home' },
-      { id: 'about', index: '02', title: 'About Me', shortLabel: 'About', placement: 'dock' },
-      { id: 'skills', index: '03', title: 'Skills & Tools', shortLabel: 'Skills', placement: 'dock' },
-      { id: 'projects', index: '04', title: 'Projects', shortLabel: 'Projects', placement: 'dock' },
-      { id: 'experience', index: '05', title: 'Experience', shortLabel: 'Experience', placement: 'dock' },
-      { id: 'education', index: '06', title: 'Education', shortLabel: 'Education', placement: 'dock' },
+      {
+        id: 'about',
+        index: '02',
+        title: 'About Me',
+        shortLabel: 'About',
+        placement: 'dock',
+        mobileSlot: 'bottom-left',
+      },
+      {
+        id: 'skills',
+        index: '03',
+        title: 'Skills & Tools',
+        shortLabel: 'Skills',
+        placement: 'dock',
+        mobileSlot: 'bottom-right',
+      },
+      {
+        id: 'projects',
+        index: '04',
+        title: 'Projects',
+        shortLabel: 'Projects',
+        placement: 'dock',
+        mobileSlot: 'right-top',
+      },
+      {
+        id: 'experience',
+        index: '05',
+        title: 'Experience',
+        shortLabel: 'Experience',
+        placement: 'dock',
+        mobileSlot: 'right-bottom',
+      },
+      {
+        id: 'education',
+        index: '06',
+        title: 'Education',
+        shortLabel: 'Education',
+        placement: 'dock',
+        mobileSlot: 'left-top',
+      },
       {
         id: 'achievements',
         index: '07',
         title: 'Achievements & Certifications',
         shortLabel: 'Achievements',
         placement: 'dock',
+        mobileSlot: 'left-bottom',
       },
-      { id: 'resume', index: '08', title: 'Resume', shortLabel: 'Resume', placement: 'top' },
-      { id: 'contact', index: '09', title: 'Contact', shortLabel: 'Contact', placement: 'top' },
+      {
+        id: 'resume',
+        index: '08',
+        title: 'Resume',
+        shortLabel: 'Resume',
+        placement: 'top',
+        mobileSlot: 'hero-cta',
+      },
+      {
+        id: 'contact',
+        index: '09',
+        title: 'Contact',
+        shortLabel: 'Contact',
+        placement: 'top',
+        mobileSlot: 'top-right',
+      },
     ],
   },
 

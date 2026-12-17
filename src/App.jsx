@@ -162,6 +162,7 @@ export function App() {
   const sectionMap = Object.fromEntries(sections.map((section) => [section.id, section]));
   const dockSections = sections.filter((section) => section.placement === 'dock');
   const topActions = sections.filter((section) => section.placement === 'top');
+  const mobileHeroAction = topActions.find((section) => section.mobileSlot === 'hero-cta') || null;
 
   // Keep document title synchronized with portfolioData.site.title
   useEffect(() => {
@@ -226,6 +227,8 @@ export function App() {
           introStage={introStage}
           isVisible={isHomeVisible}
           hero={portfolioData.hero}
+          mobileAction={mobileHeroAction}
+          onNavigate={navigateToSection}
         />
 
         {/* Active Section Stage positioned below TopBar with smooth top-edge scroll fade */}
@@ -259,13 +262,10 @@ export function App() {
         )}
       </main>
 
-      {/* Navigation dock visible ONLY on the Home page */}
+      {/* Navigation dock (desktop) & perimeter nav (mobile) visible ONLY on Home */}
       <FloatingNav
         sections={dockSections}
         visible={isOnHomePage}
-        mobileExploreLabel={portfolioData.navigation?.mobileExploreLabel}
-        mobileOpenLabel={portfolioData.navigation?.mobileOpenLabel}
-        mobileCloseLabel={portfolioData.navigation?.mobileCloseLabel}
         onNavigate={navigateToSection}
       />
     </div>
