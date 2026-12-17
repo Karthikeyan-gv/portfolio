@@ -177,7 +177,7 @@ export function HeroSection({
     <section
       id="home"
       aria-hidden={!isVisible}
-      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-10 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-12 sm:py-24 lg:px-12 ${
+      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-11 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-12 sm:py-24 lg:px-12 ${
         isVisible
           ? 'opacity-100 scale-100'
           : 'pointer-events-none opacity-0 scale-[0.97]'

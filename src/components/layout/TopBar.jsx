@@ -19,7 +19,7 @@ export function TopBar({
   };
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-4 py-4 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
+    <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
       {/* Brand identity inside sections only (hidden on Home) */}
       {!showHomeNav && brandName ? (
         <a
@@ -51,7 +51,7 @@ export function TopBar({
                     key={action.id}
                     href={`#${action.id}`}
                     onClick={(e) => handleNavClick(e, action.id)}
-                    className="px-1.5 py-1 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                    className="px-2 py-1 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
                   >
                     {action.shortLabel || action.title}
                   </a>

@@ -31,13 +31,13 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
         }`}
       >
         {/* Left Vertical Edge: Education (top) & Achievements (bottom) */}
-        <div className="fixed top-20 bottom-16 left-1.5 flex flex-col items-center justify-between py-4">
+        <div className="fixed top-28 bottom-24 left-3.5 flex flex-col items-center justify-between py-2">
           {leftTop && (
             <button
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(leftTop.id)}
-              className={`cursor-pointer px-1.5 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
@@ -52,7 +52,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(leftBottom.id)}
-              className={`cursor-pointer px-1.5 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
@@ -64,13 +64,13 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
         </div>
 
         {/* Right Vertical Edge: Projects (top) & Experience (bottom) */}
-        <div className="fixed top-20 right-1.5 bottom-16 flex flex-col items-center justify-between py-4">
+        <div className="fixed top-28 right-3.5 bottom-24 flex flex-col items-center justify-between py-2">
           {rightTop && (
             <button
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(rightTop.id)}
-              className={`cursor-pointer px-1.5 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
@@ -85,7 +85,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(rightBottom.id)}
-              className={`cursor-pointer px-1.5 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
@@ -96,9 +96,9 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
           )}
         </div>
 
-        {/* Bottom Horizontal Edge: About (left) & Skills (right) */}
+        {/* Bottom Horizontal Edge: About & Skills */}
         <div
-          className="fixed inset-x-10 bottom-4 flex items-center justify-between"
+          className="fixed inset-x-8 bottom-6 flex items-center justify-center gap-16"
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
           {bottomLeft && (
@@ -106,7 +106,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(bottomLeft.id)}
-              className={`cursor-pointer px-3 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
@@ -119,7 +119,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
               type="button"
               tabIndex={visible ? 0 : -1}
               onClick={() => handleNavigate(bottomRight.id)}
-              className={`cursor-pointer px-3 py-2 text-xs font-medium tracking-[0.12em] text-white/90 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
+              className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
                 visible ? 'pointer-events-auto' : 'pointer-events-none'
               }`}
             >
