@@ -171,6 +171,17 @@ export const portfolioData = {
 
   certifications: [
     {
+      title: 'Frontend Developer (React)',
+      issuer: 'HackerRank',
+      issueDate: 'Dec 15, 2026',
+      badge: 'Role Certification',
+      credentialId: '57B0396CEB50',
+      highlights: [
+        'Passed the HackerRank role certification test validating practical proficiency in React and modern frontend development.',
+      ],
+      skill: 'React.js',
+    },
+    {
       title: 'Programming in Java',
       issuer: 'NPTEL · IIT Kharagpur',
       issueDate: 'Jan – Apr 2026',
