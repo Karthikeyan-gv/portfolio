@@ -1,6 +1,6 @@
 /**
  * Minimal responsive top bar driven by portfolioData.site & navigation.sections.
- * On Home: keeps top-left clear and renders top-placement quick actions on top-right.
+ * On Home (all devices): keeps top-left clear and shows plain-text Contact at top-right.
  * Inside sections: shows brandName on top-left and a pinned Back to Home button on top-right.
  */
 export function TopBar({
@@ -19,7 +19,7 @@ export function TopBar({
   };
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
+    <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 md:px-10 lg:px-14 lg:py-8">
       {/* Brand identity inside sections only (hidden on Home) */}
       {!showHomeNav && brandName ? (
         <a
@@ -38,47 +38,23 @@ export function TopBar({
         <span aria-hidden="true" />
       )}
 
-      {/* Right actions: topActions on Home (desktop pills, mobile plain Contact text), pinned Back to Home inside sections */}
+      {/* Right actions: plain-text top-right action on Home across all devices, pinned Back to Home inside sections */}
       {introComplete && (
         showHomeNav ? (
-          <>
-            {/* Mobile Home Top-Right: plain text action(s) with mobileSlot === 'top-right' */}
-            <div className="flex items-center gap-4 md:hidden">
-              {topActions
-                .filter((action) => action.mobileSlot !== 'hero-cta')
-                .map((action) => (
-                  <a
-                    key={action.id}
-                    href={`#${action.id}`}
-                    onClick={(e) => handleNavClick(e, action.id)}
-                    className="px-2 py-1 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-                  >
-                    {action.shortLabel || action.title}
-                  </a>
-                ))}
-            </div>
-
-            {/* Desktop Home Top-Right: original pill buttons */}
-            <div className="hidden items-center gap-3 md:flex">
-              {topActions.map((action, idx) => {
-                const isPrimary = idx === topActions.length - 1;
-                return (
-                  <a
-                    key={action.id}
-                    href={`#${action.id}`}
-                    onClick={(e) => handleNavClick(e, action.id)}
-                    className={
-                      isPrimary
-                        ? 'rounded-full border border-violet-400/50 bg-violet-500/24 px-4 py-1.5 font-mono text-[11px] tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/75 hover:bg-violet-500/38 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400'
-                        : 'glass-pill rounded-full px-4 py-1.5 font-mono text-[11px] tracking-[0.16em] text-violet-200 uppercase transition-colors duration-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400'
-                    }
-                  >
-                    {action.shortLabel || action.title}
-                  </a>
-                );
-              })}
-            </div>
-          </>
+          <div className="flex items-center gap-4 md:mr-4 lg:mr-8">
+            {topActions
+              .filter((action) => action.edgeSlot !== 'hero-cta')
+              .map((action) => (
+                <a
+                  key={action.id}
+                  href={`#${action.id}`}
+                  onClick={(e) => handleNavClick(e, action.id)}
+                  className="px-2 py-1 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px]"
+                >
+                  {action.shortLabel || action.title}
+                </a>
+              ))}
+          </div>
         ) : (
           <button
             type="button"

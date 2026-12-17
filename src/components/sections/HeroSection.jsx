@@ -156,10 +156,16 @@ export function HeroSection({
   introStage,
   isVisible = true,
   hero,
-  mobileAction,
+  heroAction,
   onNavigate,
 }) {
-  const { greeting, name, intro, roleTitle, roles, tagline } = hero || {};
+  const { greeting, name, intro, roleTitle, roles, tagline, ctaButtons } = hero || {};
+  const actionButtons =
+    ctaButtons?.length > 0
+      ? ctaButtons
+      : heroAction
+        ? [{ id: heroAction.id, label: heroAction.shortLabel || heroAction.title }]
+        : [];
   const prefix = intro?.prefix ?? 'K';
   const anchor = intro?.anchor ?? 'ART';
   const suffix = intro?.suffix ?? 'HIKEYAN';
@@ -177,7 +183,7 @@ export function HeroSection({
     <section
       id="home"
       aria-hidden={!isVisible}
-      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-11 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-12 sm:py-24 lg:px-12 ${
+      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-11 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-16 sm:py-24 md:px-20 lg:px-24 ${
         isVisible
           ? 'opacity-100 scale-100'
           : 'pointer-events-none opacity-0 scale-[0.97]'
@@ -216,7 +222,7 @@ export function HeroSection({
           {/* Central wordmark with Z-axis ARTIST -> ART -> KARTHIKEYAN morph */}
           <h1
             aria-label={fullName}
-            className={`relative flex max-w-full cursor-default items-center justify-center font-display text-[clamp(1.18rem,5.9vw,2.65rem)] font-extrabold uppercase select-none whitespace-nowrap md:text-[clamp(1.48rem,7.5vw,7rem)] ${
+            className={`relative flex max-w-full cursor-default items-center justify-center font-display text-[clamp(1.18rem,5.9vw,5.8rem)] font-extrabold uppercase select-none whitespace-nowrap ${
               !fontsReady ? 'opacity-0' : ''
             } ${
               fontsReady && introStage !== 'complete' ? 'animate-artist-z-pan' : ''
@@ -299,8 +305,8 @@ export function HeroSection({
           <span className="h-px flex-1 bg-gradient-to-l from-transparent to-violet-400/60" />
         </div>
 
-        {/* Animated roles / roleTitle & optional tagline */}
-        {(roles?.length > 0 || roleTitle || tagline) && (
+        {/* Animated roles / roleTitle, optional tagline, and centered CTA buttons */}
+        {(roles?.length > 0 || roleTitle || tagline || actionButtons.length > 0) && (
           <div
             className={`mt-5 max-w-xl px-2 transition-[opacity,transform] duration-500 sm:mt-7 sm:max-w-2xl ${
               heroReady
@@ -323,20 +329,23 @@ export function HeroSection({
               </p>
             )}
 
-            {/* Mobile-only centered Resume CTA below the rotating tagline */}
-            {mobileAction && (
-              <div className="mt-6 flex justify-center md:hidden">
-                <a
-                  href={`#${mobileAction.id}`}
-                  tabIndex={heroReady && isVisible ? 0 : -1}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate?.(mobileAction.id);
-                  }}
-                  className="rounded-full border border-violet-400/50 bg-violet-500/24 px-6 py-2.5 font-mono text-xs font-medium tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/75 hover:bg-violet-500/38 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
-                >
-                  {mobileAction.shortLabel || mobileAction.title}
-                </a>
+            {/* Centered Hero CTA buttons (stacked on mobile, side-by-side on md+) */}
+            {actionButtons.length > 0 && (
+              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 md:flex-row md:gap-4">
+                {actionButtons.map((btn) => (
+                  <a
+                    key={btn.id}
+                    href={`#${btn.id}`}
+                    tabIndex={heroReady && isVisible ? 0 : -1}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate?.(btn.id);
+                    }}
+                    className="rounded-full border border-violet-400/50 bg-violet-500/24 px-6 py-2.5 font-mono text-xs font-medium whitespace-nowrap tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/75 hover:bg-violet-500/38 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:px-7 sm:py-3"
+                  >
+                    {btn.label}
+                  </a>
+                ))}
               </div>
             )}
           </div>

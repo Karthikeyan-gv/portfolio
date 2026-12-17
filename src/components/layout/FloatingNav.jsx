@@ -1,9 +1,7 @@
 /**
- * Responsive Home navigation:
- * - Desktop (md+): bottom floating glass dock in a single clean row.
- * - Mobile (<md): clean edge text navigation matching the mobile Home layout
- *   (Education & Achievements on left, Projects & Experience on right, About & Skills at bottom).
- * Visible ONLY on the Home page.
+ * Universal Home perimeter navigation across all devices (mobile, tablet, desktop):
+ * Education & Achievements on the left edge, Projects & Experience on the right edge,
+ * and About & Skills centered along the bottom edge. Visible ONLY on Home.
  */
 export function FloatingNav({ sections = [], visible, onNavigate }) {
   const handleNavigate = (id) => {
@@ -11,7 +9,9 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
   };
 
   const getSlotSection = (slot, fallbackIndex) =>
-    sections.find((s) => s.mobileSlot === slot) || sections[fallbackIndex] || null;
+    sections.find((s) => (s.edgeSlot || s.mobileSlot) === slot) ||
+    sections[fallbackIndex] ||
+    null;
 
   const leftTop = getSlotSection('left-top', 4);
   const leftBottom = getSlotSection('left-bottom', 5);
@@ -21,139 +21,110 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
   const bottomRight = getSlotSection('bottom-right', 1);
 
   return (
-    <>
-      {/* Mobile Perimeter Edge Navigation (Home only, < md — pure text, zero extra lines) */}
-      <nav
-        aria-label="Mobile portfolio sections"
-        aria-hidden={!visible}
-        className={`pointer-events-none fixed inset-0 z-20 transition-opacity duration-300 ease-out md:hidden ${
-          visible ? 'opacity-100' : 'opacity-0'
-        }`}
-      >
-        {/* Left Vertical Edge: Education (top) & Achievements (bottom) */}
-        <div className="fixed top-28 bottom-24 left-3.5 flex flex-col items-center justify-between py-2">
-          {leftTop && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(leftTop.id)}
-              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
-                {leftTop.shortLabel || leftTop.title}
-              </span>
-            </button>
-          )}
+    <nav
+      aria-label="Portfolio sections"
+      aria-hidden={!visible}
+      className={`pointer-events-none fixed inset-0 z-20 transition-opacity duration-300 ease-out ${
+        visible ? 'opacity-100' : 'opacity-0'
+      }`}
+    >
+      {/* Left Vertical Edge: Education (top) & Achievements (bottom) */}
+      <div className="fixed top-28 bottom-24 left-3.5 flex flex-col items-center justify-between py-2 sm:left-6 md:top-32 md:bottom-28 lg:left-8">
+        {leftTop && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(leftTop.id)}
+            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+              {leftTop.shortLabel || leftTop.title}
+            </span>
+          </button>
+        )}
 
-          {leftBottom && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(leftBottom.id)}
-              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
-                {leftBottom.shortLabel || leftBottom.title}
-              </span>
-            </button>
-          )}
-        </div>
+        {leftBottom && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(leftBottom.id)}
+            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <span className="[writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+              {leftBottom.shortLabel || leftBottom.title}
+            </span>
+          </button>
+        )}
+      </div>
 
-        {/* Right Vertical Edge: Projects (top) & Experience (bottom) */}
-        <div className="fixed top-28 right-3.5 bottom-24 flex flex-col items-center justify-between py-2">
-          {rightTop && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(rightTop.id)}
-              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              <span className="[writing-mode:vertical-rl] whitespace-nowrap">
-                {rightTop.shortLabel || rightTop.title}
-              </span>
-            </button>
-          )}
+      {/* Right Vertical Edge: Projects (top) & Experience (bottom) */}
+      <div className="fixed top-28 right-3.5 bottom-24 flex flex-col items-center justify-between py-2 sm:right-6 md:top-32 md:bottom-28 lg:right-8">
+        {rightTop && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(rightTop.id)}
+            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <span className="[writing-mode:vertical-rl] whitespace-nowrap">
+              {rightTop.shortLabel || rightTop.title}
+            </span>
+          </button>
+        )}
 
-          {rightBottom && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(rightBottom.id)}
-              className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              <span className="[writing-mode:vertical-rl] whitespace-nowrap">
-                {rightBottom.shortLabel || rightBottom.title}
-              </span>
-            </button>
-          )}
-        </div>
+        {rightBottom && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(rightBottom.id)}
+            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            <span className="[writing-mode:vertical-rl] whitespace-nowrap">
+              {rightBottom.shortLabel || rightBottom.title}
+            </span>
+          </button>
+        )}
+      </div>
 
-        {/* Bottom Horizontal Edge: About & Skills */}
-        <div
-          className="fixed inset-x-8 bottom-6 flex items-center justify-center gap-16"
-          style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
-        >
-          {bottomLeft && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(bottomLeft.id)}
-              className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              {bottomLeft.shortLabel || bottomLeft.title}
-            </button>
-          )}
-
-          {bottomRight && (
-            <button
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(bottomRight.id)}
-              className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 ${
-                visible ? 'pointer-events-auto' : 'pointer-events-none'
-              }`}
-            >
-              {bottomRight.shortLabel || bottomRight.title}
-            </button>
-          )}
-        </div>
-      </nav>
-
-      {/* Desktop Bottom Floating Glass Dock (md+, single clean row) */}
-      <nav
-        aria-label="Portfolio sections"
-        aria-hidden={!visible}
-        className={`fixed right-0 bottom-6 left-0 z-40 hidden flex-col items-center px-4 transition-[opacity,transform] duration-300 ease-out md:flex ${
-          visible
-            ? 'translate-y-0 opacity-100'
-            : 'pointer-events-none translate-y-6 opacity-0'
-        }`}
+      {/* Bottom Horizontal Edge: About & Skills */}
+      <div
+        className="fixed inset-x-8 bottom-6 flex items-center justify-center gap-16 sm:bottom-7 sm:gap-28 md:gap-52 lg:bottom-8 lg:gap-72 xl:gap-80"
         style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
       >
-        <div className="glass-surface flex max-w-[calc(100vw-2rem)] items-center justify-center gap-1 rounded-full p-1.5">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              tabIndex={visible ? 0 : -1}
-              onClick={() => handleNavigate(section.id)}
-              className="relative flex cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap text-white/95 transition-colors duration-200 hover:bg-white/[0.08] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 lg:px-4"
-            >
-              <span>{section.shortLabel || section.title}</span>
-            </button>
-          ))}
-        </div>
-      </nav>
-    </>
+        {bottomLeft && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(bottomLeft.id)}
+            className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            {bottomLeft.shortLabel || bottomLeft.title}
+          </button>
+        )}
+
+        {bottomRight && (
+          <button
+            type="button"
+            tabIndex={visible ? 0 : -1}
+            onClick={() => handleNavigate(bottomRight.id)}
+            className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+              visible ? 'pointer-events-auto' : 'pointer-events-none'
+            }`}
+          >
+            {bottomRight.shortLabel || bottomRight.title}
+          </button>
+        )}
+      </div>
+    </nav>
   );
 }

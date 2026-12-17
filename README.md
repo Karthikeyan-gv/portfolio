@@ -21,7 +21,7 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 
 ## 🧩 Sections
 
-1. **Home (`HeroSection`):** Animated `KARTHIKEYAN` centerpiece, rotating role titles (`Java Developer` → `Aspiring Software Engineer` → `Problem Solver`), quick `Resume` & `Contact` actions, and bottom section dock.
+1. **Home (`HeroSection`):** Animated `KARTHIKEYAN` centerpiece, rotating role titles (`Java Full-Stack Developer` → `Aspiring Software Engineer` → `CSE Student`), centered `Resume` & `See My Works` CTA buttons, plain-text `Contact` top-right, and perimeter edge navigation across all devices.
 2. **About Me (`AboutSection`):** Profile portrait, narrative ("Behind the Code."), and recruiter snapshot highlights.
 3. **Skills & Tools (`SkillsSection`):** Categorized cards (`Programming Languages`, `Frontend Development`, `Backend Development`, `Databases`, `Developer Tools`, `CS Fundamentals`) with local SVG logos plus **Coding Profile** (`LeetCode`).
 4. **Projects (`ProjectsSection`):** Browser-framed uncropped project showcases (`Online Job Portal System`, `WhatsApp Web Clone`) with tech stacks, technical highlights, GitHub links, and live demos.
@@ -55,8 +55,8 @@ portfolio/
 │   │   ├── effects/
 │   │   │   └── AmbientBackground.jsx
 │   │   ├── layout/
-│   │   │   ├── FloatingNav.jsx     # Home-only bottom dock & mobile section drawer
-│   │   │   └── TopBar.jsx          # Monogram, Home quick actions, & pinned Back to Home
+│   │   │   ├── FloatingNav.jsx     # Universal Home perimeter edge navigation
+│   │   │   └── TopBar.jsx          # Home Contact action & pinned section Back to Home bar
 │   │   ├── sections/
 │   │   │   ├── HeroSection.jsx
 │   │   │   ├── AboutSection.jsx

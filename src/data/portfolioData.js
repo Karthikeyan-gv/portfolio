@@ -27,9 +27,9 @@ export const portfolioData = {
 
   navigation: {
     /**
-     * Master section registry controlling order, numbering, titles, and nav placement:
+     * Master section registry controlling order, numbering, titles, and perimeter placement:
      * - placement: 'home' | 'dock' | 'top'
-     * - mobileSlot (for 'dock' items on mobile): 'left-top' | 'left-bottom' | 'right-top' | 'right-bottom' | 'bottom-left' | 'bottom-right'
+     * - edgeSlot (all devices): 'left-top' | 'left-bottom' | 'right-top' | 'right-bottom' | 'bottom-left' | 'bottom-right' | 'hero-cta' | 'top-right'
      */
     sections: [
       { id: 'home', index: '01', title: 'Home', shortLabel: 'Home', placement: 'home' },
@@ -39,7 +39,7 @@ export const portfolioData = {
         title: 'About Me',
         shortLabel: 'About',
         placement: 'dock',
-        mobileSlot: 'bottom-left',
+        edgeSlot: 'bottom-left',
       },
       {
         id: 'skills',
@@ -47,7 +47,7 @@ export const portfolioData = {
         title: 'Skills & Tools',
         shortLabel: 'Skills',
         placement: 'dock',
-        mobileSlot: 'bottom-right',
+        edgeSlot: 'bottom-right',
       },
       {
         id: 'projects',
@@ -55,7 +55,7 @@ export const portfolioData = {
         title: 'Projects',
         shortLabel: 'Projects',
         placement: 'dock',
-        mobileSlot: 'right-top',
+        edgeSlot: 'right-top',
       },
       {
         id: 'experience',
@@ -63,7 +63,7 @@ export const portfolioData = {
         title: 'Experience',
         shortLabel: 'Experience',
         placement: 'dock',
-        mobileSlot: 'right-bottom',
+        edgeSlot: 'right-bottom',
       },
       {
         id: 'education',
@@ -71,7 +71,7 @@ export const portfolioData = {
         title: 'Education',
         shortLabel: 'Education',
         placement: 'dock',
-        mobileSlot: 'left-top',
+        edgeSlot: 'left-top',
       },
       {
         id: 'achievements',
@@ -79,7 +79,7 @@ export const portfolioData = {
         title: 'Achievements & Certifications',
         shortLabel: 'Achievements',
         placement: 'dock',
-        mobileSlot: 'left-bottom',
+        edgeSlot: 'left-bottom',
       },
       {
         id: 'resume',
@@ -87,7 +87,7 @@ export const portfolioData = {
         title: 'Resume',
         shortLabel: 'Resume',
         placement: 'top',
-        mobileSlot: 'hero-cta',
+        edgeSlot: 'hero-cta',
       },
       {
         id: 'contact',
@@ -95,7 +95,7 @@ export const portfolioData = {
         title: 'Contact',
         shortLabel: 'Contact',
         placement: 'top',
-        mobileSlot: 'top-right',
+        edgeSlot: 'top-right',
       },
     ],
   },
@@ -115,6 +115,10 @@ export const portfolioData = {
       'CSE Student',
     ],
     tagline: '',
+    ctaButtons: [
+      { id: 'resume', label: 'Resume' },
+      { id: 'projects', label: 'See My Works' },
+    ],
   },
 
   about: {

@@ -162,7 +162,7 @@ export function App() {
   const sectionMap = Object.fromEntries(sections.map((section) => [section.id, section]));
   const dockSections = sections.filter((section) => section.placement === 'dock');
   const topActions = sections.filter((section) => section.placement === 'top');
-  const mobileHeroAction = topActions.find((section) => section.mobileSlot === 'hero-cta') || null;
+  const heroAction = topActions.find((section) => section.edgeSlot === 'hero-cta') || null;
 
   // Keep document title synchronized with portfolioData.site.title
   useEffect(() => {
@@ -227,7 +227,7 @@ export function App() {
           introStage={introStage}
           isVisible={isHomeVisible}
           hero={portfolioData.hero}
-          mobileAction={mobileHeroAction}
+          heroAction={heroAction}
           onNavigate={navigateToSection}
         />
 
@@ -262,7 +262,7 @@ export function App() {
         )}
       </main>
 
-      {/* Navigation dock (desktop) & perimeter nav (mobile) visible ONLY on Home */}
+      {/* Universal Home perimeter navigation visible ONLY on Home */}
       <FloatingNav
         sections={dockSections}
         visible={isOnHomePage}
