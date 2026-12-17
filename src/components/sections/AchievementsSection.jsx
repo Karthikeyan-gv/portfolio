@@ -3,29 +3,28 @@ import { SectionHeader } from '../ui/SectionHeader';
 import { SkillIcon } from '../ui/SkillIcon';
 
 /**
- * Recruiter-focused section highlighting verified technical certifications
- * in a balanced 2x2 grid followed by competition awards & recognition.
+ * Dynamic certifications & awards showcase driven by portfolioData.achievements.
  */
-export function AchievementsSection({ achievements, certifications, onBackHome }) {
-  const hasAchievements = achievements?.length > 0;
-  const hasCertifications = certifications?.length > 0;
+export function AchievementsSection({ sectionMeta, achievementsData }) {
+  const certifications = achievementsData?.certifications || [];
+  const awards = achievementsData?.awards || [];
+  const hasCertifications = certifications.length > 0;
+  const hasAwards = awards.length > 0;
 
   return (
     <section
-      id="achievements"
+      id={sectionMeta?.id || 'achievements'}
       className="mx-auto w-full max-w-5xl"
     >
-      <SectionHeader
-        index="07"
-        title="Achievements & Certifications"
-        onBackHome={onBackHome}
-      />
+      <SectionHeader index={sectionMeta?.index} title={sectionMeta?.title} />
 
       {hasCertifications && (
-        <div className={hasAchievements ? 'mb-9' : ''}>
-          <h3 className="mb-4 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
-            Verified Certifications
-          </h3>
+        <div className={hasAwards ? 'mb-9' : ''}>
+          {achievementsData?.certificationsTitle && (
+            <h3 className="mb-4 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
+              {achievementsData.certificationsTitle}
+            </h3>
+          )}
 
           <div className="grid gap-5 md:grid-cols-2">
             {certifications.map((cert) => (
@@ -58,7 +57,19 @@ export function AchievementsSection({ achievements, certifications, onBackHome }
 
                   {cert.credentialId && (
                     <p className="mt-2 font-mono text-[11px] text-violet-200">
-                      Credential ID: {cert.credentialId}
+                      {achievementsData?.credentialPrefix ? `${achievementsData.credentialPrefix} ` : ''}
+                      {cert.credentialUrl ? (
+                        <a
+                          href={cert.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-violet-400/50 underline-offset-4 hover:text-white"
+                        >
+                          {cert.credentialId} ↗
+                        </a>
+                      ) : (
+                        cert.credentialId
+                      )}
                     </p>
                   )}
 
@@ -77,7 +88,7 @@ export function AchievementsSection({ achievements, certifications, onBackHome }
                 {cert.skill && (
                   <div className="mt-5 border-t border-violet-400/15 pt-3.5">
                     <span className="glass-pill inline-flex items-center gap-2 rounded-xl px-3 py-1.5 font-mono text-xs text-white">
-                      <SkillIcon name={cert.skill} />
+                      <SkillIcon name={cert.icon || cert.skill} />
                       <span>{cert.skill}</span>
                     </span>
                   </div>
@@ -88,14 +99,16 @@ export function AchievementsSection({ achievements, certifications, onBackHome }
         </div>
       )}
 
-      {hasAchievements && (
+      {hasAwards && (
         <div>
-          <h3 className="mb-4 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
-            Awards &amp; Recognition
-          </h3>
+          {achievementsData?.awardsTitle && (
+            <h3 className="mb-4 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
+              {achievementsData.awardsTitle}
+            </h3>
+          )}
 
           <div className="grid gap-5">
-            {achievements.map((item) => (
+            {awards.map((item) => (
               <GlassCard key={item.title} hoverable className="p-6 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
@@ -109,18 +122,20 @@ export function AchievementsSection({ achievements, certifications, onBackHome }
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.badge && (
-                      <span className="rounded-full border border-amber-300/50 bg-amber-400/15 px-3 py-1 font-mono text-[11px] font-medium text-amber-200">
-                        {item.badge}
-                      </span>
-                    )}
-                    {item.date && (
-                      <span className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] text-white">
-                        {item.date}
-                      </span>
-                    )}
-                  </div>
+                  {(item.badge || item.date) && (
+                    <div className="flex flex-wrap items-center gap-2">
+                      {item.badge && (
+                        <span className="rounded-full border border-amber-300/50 bg-amber-400/15 px-3 py-1 font-mono text-[11px] font-medium text-amber-200">
+                          {item.badge}
+                        </span>
+                      )}
+                      {item.date && (
+                        <span className="glass-pill rounded-full px-3 py-1 font-mono text-[11px] text-white">
+                          {item.date}
+                        </span>
+                      )}
+                    </div>
+                  )}
                 </div>
 
                 {item.description && (
@@ -134,13 +149,13 @@ export function AchievementsSection({ achievements, certifications, onBackHome }
         </div>
       )}
 
-      {!hasAchievements && !hasCertifications && (
+      {!hasAwards && !hasCertifications && (
         <GlassCard className="p-6 sm:p-8">
           <p className="font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
-            Section Ready · Achievements &amp; Certifications
+            {achievementsData?.emptyTitle}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-white">
-            Share your awards, competition prizes, and verified certifications to populate this section.
+            {achievementsData?.emptyMessage}
           </p>
         </GlassCard>
       )}

@@ -3,30 +3,24 @@ import { GlassCard } from '../ui/GlassCard';
 import { SectionHeader } from '../ui/SectionHeader';
 import { SkillIcon } from '../ui/SkillIcon';
 
-const DEFAULT_CATEGORIES = [
-  'Programming Languages',
-  'Frontend Development',
-  'Backend Development',
-  'Databases',
-  'Developer Tools',
-];
-
 /**
  * Categorized glassmorphism skills & tools showcase with inline vector logos
- * and verified coding profile links.
+ * and verified coding profile links, driven dynamically by portfolioData.skills.
  */
-export function SkillsSection({ skills, codingProfiles, onBackHome }) {
-  const categories =
-    skills?.length > 0
-      ? skills
-      : DEFAULT_CATEGORIES.map((category) => ({ category, items: [] }));
+export function SkillsSection({ sectionMeta, skillsData }) {
+  const categories = skillsData?.categories || [];
+  const codingProfiles = skillsData?.codingProfiles || [];
+  const profileHeading =
+    codingProfiles.length === 1
+      ? skillsData?.codingProfileSingularTitle
+      : skillsData?.codingProfilePluralTitle;
 
   return (
     <section
-      id="skills"
+      id={sectionMeta?.id || 'skills'}
       className="mx-auto w-full max-w-5xl"
     >
-      <SectionHeader index="03" title="Skills & Tools" onBackHome={onBackHome} />
+      <SectionHeader index={sectionMeta?.index} title={sectionMeta?.title} />
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {categories.map((group) => (
@@ -49,18 +43,20 @@ export function SkillsSection({ skills, codingProfiles, onBackHome }) {
               </div>
             ) : (
               <p className="text-xs leading-relaxed text-white">
-                Ready for your {group.category.toLowerCase()} list.
+                {skillsData?.emptyCategoryPrefix} {group.category.toLowerCase()}.
               </p>
             )}
           </GlassCard>
         ))}
       </div>
 
-      {codingProfiles?.length > 0 && (
+      {codingProfiles.length > 0 && (
         <div className="mt-7 sm:mt-8">
-          <h3 className="mb-3.5 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
-            {codingProfiles.length === 1 ? 'Coding Profile' : 'Coding Profiles'}
-          </h3>
+          {profileHeading && (
+            <h3 className="mb-3.5 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
+              {profileHeading}
+            </h3>
+          )}
 
           <div
             className={
@@ -81,7 +77,7 @@ export function SkillsSection({ skills, codingProfiles, onBackHome }) {
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-400/30 bg-violet-500/15">
-                        <ContactIcon label={profile.label} />
+                        <ContactIcon label={profile.icon || profile.label} />
                       </span>
                       <div>
                         <span className="block font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
@@ -102,7 +98,7 @@ export function SkillsSection({ skills, codingProfiles, onBackHome }) {
                     </span>
                   </div>
                   <p className="mt-3.5 truncate text-xs font-medium text-white sm:text-sm">
-                    {profile.display}
+                    {profile.display || profile.url}
                   </p>
                 </GlassCard>
               </a>

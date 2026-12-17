@@ -14,7 +14,7 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 - **Lightweight Obsidian & Deep-Purple Glassmorphism:**
   - Pure layered CSS radial gradients and translucent plum-violet glass surfaces (`GlassCard`) tuned for zero zoom or compositing lag.
 - **100% Local Assets & Single-Source Data Layer:**
-  - All typography (`@fontsource`), profile & project images (`src/assets/`), brand logos (`SkillIcon`, `ContactIcon`), and downloadable CV (`public/resume.pdf`) are bundled or served locally with zero external CDN links.
+  - All typography (`@fontsource`), profile & project images (`src/assets/`), brand logos (`SkillIcon`, `ContactIcon`), and downloadable CV (`public/Karthikeyan_G_Resume.pdf`) are bundled or served locally with zero external CDN links.
   - All personal content is managed in [`src/data/portfolioData.js`](src/data/portfolioData.js) for quick updates without editing UI components.
 
 ---
@@ -28,7 +28,7 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 5. **Experience (`ExperienceSection`):** Virtual Internship timeline (`TheSmartBridge` MERN Full-Stack Intern) with responsibilities, stack tags, and credential ID.
 6. **Education (`EducationSection`):** Academic details (`BE, Computer Science & Engineering` — `Mahendra Engineering College`, `CGPA: 9.18 / 10`; `Senior Secondary (XII)` — `SRM Hr. Sec. School`).
 7. **Achievements & Certifications (`AchievementsSection`):** Verified certifications (`HackerRank Frontend Developer (React)`, `NPTEL Programming in Java — Elite 98%`, `Infosys Springboard DSA`, `Python Foundation`, `C Programming`) and competition awards (`VIZORA UI&UX Design Competition — 2nd Prize`).
-8. **Resume (`ResumeSection`):** Direct PDF download, open-in-tab view, and inline desktop PDF preview wired to `public/resume.pdf`.
+8. **Resume (`ResumeSection`):** Direct PDF download, open-in-tab view, and inline desktop PDF preview wired to `public/Karthikeyan_G_Resume.pdf`.
 9. **Contact (`ContactSection`):** Internship availability banner, direct `mailto:` + one-click `Copy Email`, `LinkedIn`, `GitHub`, and `Location`.
 
 ---
@@ -47,7 +47,8 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 ```text
 portfolio/
 ├── public/
-│   └── resume.pdf                  # Downloadable & previewable PDF resume
+│   ├── favicon.svg                  # Custom K monogram browser tab icon
+│   └── Karthikeyan_G_Resume.pdf     # Downloadable & previewable PDF resume
 ├── src/
 │   ├── assets/                     # Locally bundled images (profile & project screenshots)
 │   ├── components/
@@ -114,7 +115,7 @@ npm run preview
 ## 🔄 Updating Portfolio Content
 
 - **Text, Skills, Projects, Experience, Education & Links:** Edit [`src/data/portfolioData.js`](src/data/portfolioData.js).
-- **Resume PDF:** Replace [`public/resume.pdf`](public/resume.pdf) with your updated file.
+- **Resume PDF:** Replace [`public/Karthikeyan_G_Resume.pdf`](public/Karthikeyan_G_Resume.pdf) with your updated file.
 - **Images:** Place updated photos/screenshots in [`src/assets/`](src/assets) and import them in `src/data/portfolioData.js`.
 
 ---

@@ -2,19 +2,21 @@ import { GlassCard } from '../ui/GlassCard';
 import { SectionHeader } from '../ui/SectionHeader';
 
 /**
- * Academic education section placing CGPA / Grade directly beneath the college/school name.
+ * Dynamic academic education section driven by portfolioData.education.
  */
-export function EducationSection({ education, onBackHome }) {
+export function EducationSection({ sectionMeta, educationData }) {
+  const items = educationData?.items || [];
+
   return (
     <section
-      id="education"
+      id={sectionMeta?.id || 'education'}
       className="mx-auto w-full max-w-5xl"
     >
-      <SectionHeader index="06" title="Education" onBackHome={onBackHome} />
+      <SectionHeader index={sectionMeta?.index} title={sectionMeta?.title} />
 
-      {education?.length > 0 ? (
+      {items.length > 0 ? (
         <div className="grid gap-6">
-          {education.map((edu, idx) => (
+          {items.map((edu, idx) => (
             <GlassCard key={`${edu.college}-${idx}`} hoverable className="p-6 sm:p-8">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -27,7 +29,7 @@ export function EducationSection({ education, onBackHome }) {
                   {(edu.scoreLabel || edu.cgpa) && (
                     <div className="mt-3">
                       <span className="inline-flex rounded-full border border-violet-400/45 bg-violet-500/20 px-3.5 py-1 font-mono text-xs font-medium text-white">
-                        {edu.scoreLabel || `CGPA: ${edu.cgpa}`}
+                        {edu.scoreLabel || edu.cgpa}
                       </span>
                     </div>
                   )}
@@ -56,10 +58,10 @@ export function EducationSection({ education, onBackHome }) {
       ) : (
         <GlassCard className="p-6 sm:p-8">
           <p className="font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
-            Section Ready · Education
+            {educationData?.emptyTitle}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-white">
-            Share your degree, college, academic duration, CGPA, and achievements to display your academic background here.
+            {educationData?.emptyMessage}
           </p>
         </GlassCard>
       )}

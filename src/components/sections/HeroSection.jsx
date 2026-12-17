@@ -155,11 +155,15 @@ export function HeroSection({
   fontsReady,
   introStage,
   isVisible = true,
-  greeting,
-  roleTitle,
-  roles,
-  tagline,
+  hero,
 }) {
+  const { greeting, name, intro, roleTitle, roles, tagline } = hero || {};
+  const prefix = intro?.prefix ?? 'K';
+  const anchor = intro?.anchor ?? 'ART';
+  const suffix = intro?.suffix ?? 'HIKEYAN';
+  const fadeSuffix = intro?.fadeSuffix ?? 'IST';
+  const fullName = name || `${prefix}${anchor}${suffix}`;
+
   const showISTTrack =
     introStage === 'idle' || introStage === 'artist' || introStage === 'flicker';
   const isFlickeringIST = introStage === 'flicker';
@@ -207,9 +211,9 @@ export function HeroSection({
             </p>
           )}
 
-          {/* Central KARTHIKEYAN wordmark with Z-axis ARTIST -> ART -> KARTHIKEYAN morph */}
+          {/* Central wordmark with Z-axis ARTIST -> ART -> KARTHIKEYAN morph */}
           <h1
-            aria-label="KARTHIKEYAN"
+            aria-label={fullName}
             className={`relative flex max-w-full cursor-default items-center justify-center font-display font-extrabold uppercase select-none whitespace-nowrap ${
               !fontsReady ? 'opacity-0' : ''
             } ${
@@ -222,9 +226,9 @@ export function HeroSection({
             }}
           >
             <span aria-hidden="true" className="inline-flex items-center justify-center">
-              {/* Leading "K" in pure white */}
+              {/* Leading prefix in pure white */}
               <ExpandableSegment
-                text="K"
+                text={prefix}
                 expanded={showNameEdges}
                 settled={heroReady}
                 durationMs={620}
@@ -234,14 +238,14 @@ export function HeroSection({
                 }}
               />
 
-              {/* Persistent "ART" anchor: vivid yellow during intro, transitions to pure white at final */}
+              {/* Persistent anchor: vivid yellow during intro, transitions to pure white at final */}
               <span className="relative inline-block">
                 {isArtYellow && (
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 select-none text-[#ffe600] opacity-55 blur-[8px]"
                   >
-                    ART
+                    {anchor}
                   </span>
                 )}
                 <span
@@ -249,13 +253,13 @@ export function HeroSection({
                     isArtYellow ? 'text-[#ffe600]' : 'text-white'
                   }`}
                 >
-                  ART
+                  {anchor}
                 </span>
               </span>
 
-              {/* Trailing "HIKEYAN" in pure white */}
+              {/* Trailing suffix in pure white */}
               <ExpandableSegment
-                text="HIKEYAN"
+                text={suffix}
                 expanded={showNameEdges}
                 settled={heroReady}
                 durationMs={620}
@@ -265,9 +269,9 @@ export function HeroSection({
                 }}
               />
 
-              {/* Trailing "IST" of initial ARTIST: flickers & fades out with unclipped glow, then collapses */}
+              {/* Trailing intro suffix: flickers & fades out with unclipped glow, then collapses */}
               <ExpandableSegment
-                text="IST"
+                text={fadeSuffix}
                 expanded={showISTTrack}
                 settled={heroReady}
                 collapseOnly

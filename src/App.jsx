@@ -158,82 +158,49 @@ export function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeSection, navigateToSection]);
 
-  const dockSections = portfolioData.sections.filter(
-    (section) => !['home', 'resume', 'contact'].includes(section.id)
-  );
+  const sections = portfolioData.navigation?.sections || [];
+  const sectionMap = Object.fromEntries(sections.map((section) => [section.id, section]));
+  const dockSections = sections.filter((section) => section.placement === 'dock');
+  const topActions = sections.filter((section) => section.placement === 'top');
+
+  // Keep document title synchronized with portfolioData.site.title
+  useEffect(() => {
+    if (portfolioData.site?.title) {
+      document.title = portfolioData.site.title;
+    }
+  }, []);
 
   const isOnHomePage =
     introStage === 'complete' &&
     activeSection === 'home' &&
     displayedSection === 'home';
   const isHomeVisible = displayedSection === 'home' || !sectionVisible;
-  const handleBackHome = useCallback(
-    () => navigateToSection('home'),
-    [navigateToSection]
-  );
 
   const renderSection = () => {
+    const meta = sectionMap[displayedSection];
+
     switch (displayedSection) {
       case 'about':
-        return (
-          <AboutSection
-            about={portfolioData.about}
-            profileImage={portfolioData.identity.profileImage}
-            name={portfolioData.identity.name}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <AboutSection sectionMeta={meta} about={portfolioData.about} />;
       case 'skills':
-        return (
-          <SkillsSection
-            skills={portfolioData.skills}
-            codingProfiles={portfolioData.codingProfiles}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <SkillsSection sectionMeta={meta} skillsData={portfolioData.skills} />;
       case 'projects':
-        return (
-          <ProjectsSection
-            projects={portfolioData.projects}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <ProjectsSection sectionMeta={meta} projectsData={portfolioData.projects} />;
       case 'experience':
-        return (
-          <ExperienceSection
-            experience={portfolioData.experience}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <ExperienceSection sectionMeta={meta} experienceData={portfolioData.experience} />;
       case 'education':
-        return (
-          <EducationSection
-            education={portfolioData.education}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <EducationSection sectionMeta={meta} educationData={portfolioData.education} />;
       case 'achievements':
         return (
           <AchievementsSection
-            achievements={portfolioData.achievements}
-            certifications={portfolioData.certifications}
-            onBackHome={handleBackHome}
+            sectionMeta={meta}
+            achievementsData={portfolioData.achievements}
           />
         );
       case 'resume':
-        return (
-          <ResumeSection
-            resume={portfolioData.resume}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <ResumeSection sectionMeta={meta} resumeData={portfolioData.resume} />;
       case 'contact':
-        return (
-          <ContactSection
-            contact={portfolioData.contact}
-            onBackHome={handleBackHome}
-          />
-        );
+        return <ContactSection sectionMeta={meta} contactData={portfolioData.contact} />;
       default:
         return null;
     }
@@ -246,6 +213,9 @@ export function App() {
       <TopBar
         introStage={introStage}
         showHomeNav={isOnHomePage}
+        brandName={portfolioData.site?.brandName}
+        backHomeLabel={portfolioData.site?.backHomeLabel}
+        topActions={topActions}
         onNavigate={navigateToSection}
       />
 
@@ -255,10 +225,7 @@ export function App() {
           fontsReady={fontsReady}
           introStage={introStage}
           isVisible={isHomeVisible}
-          greeting={portfolioData.identity.greeting}
-          roleTitle={portfolioData.identity.roleTitle}
-          roles={portfolioData.identity.roles}
-          tagline={portfolioData.identity.tagline}
+          hero={portfolioData.hero}
         />
 
         {/* Active Section Stage positioned below TopBar with smooth top-edge scroll fade */}
@@ -296,6 +263,9 @@ export function App() {
       <FloatingNav
         sections={dockSections}
         visible={isOnHomePage}
+        mobileExploreLabel={portfolioData.navigation?.mobileExploreLabel}
+        mobileOpenLabel={portfolioData.navigation?.mobileOpenLabel}
+        mobileCloseLabel={portfolioData.navigation?.mobileCloseLabel}
         onNavigate={navigateToSection}
       />
     </div>

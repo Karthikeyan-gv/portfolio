@@ -5,7 +5,14 @@ import { useEffect, useState } from 'react';
  * Visible ONLY on the Home page, listing the core discovery sections without duplicating
  * Home, Resume, or Contact from the top bar.
  */
-export function FloatingNav({ sections, visible, onNavigate }) {
+export function FloatingNav({
+  sections,
+  visible,
+  mobileExploreLabel,
+  mobileOpenLabel,
+  mobileCloseLabel,
+  onNavigate,
+}) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -42,9 +49,9 @@ export function FloatingNav({ sections, visible, onNavigate }) {
                 className="flex cursor-pointer items-center gap-2 rounded-xl border border-transparent px-3 py-2.5 text-left text-xs font-medium text-white transition-colors duration-200 hover:border-violet-400/25 hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
               >
                 <span className="font-mono text-[10px] text-violet-200">
-                  {String(idx + 1).padStart(2, '0')}
+                  {section.index || String(idx + 1).padStart(2, '0')}
                 </span>
-                <span className="truncate">{section.shortLabel || section.label}</span>
+                <span className="truncate">{section.shortLabel || section.title}</span>
               </button>
             ))}
           </div>
@@ -56,7 +63,7 @@ export function FloatingNav({ sections, visible, onNavigate }) {
         <div className="flex items-center gap-2">
           <span className="h-2 w-2 rounded-full bg-violet-400" />
           <span className="text-xs font-medium tracking-wide text-white">
-            Explore Portfolio
+            {mobileExploreLabel}
           </span>
         </div>
 
@@ -68,7 +75,7 @@ export function FloatingNav({ sections, visible, onNavigate }) {
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
           className="glass-pill flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[11px] tracking-wider text-violet-200 uppercase transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
         >
-          <span>{mobileOpen ? 'Close' : 'Sections'}</span>
+          <span>{mobileOpen ? mobileCloseLabel : mobileOpenLabel}</span>
           <svg
             width="12"
             height="12"
@@ -108,7 +115,7 @@ export function FloatingNav({ sections, visible, onNavigate }) {
             onClick={() => handleNavigate(section.id)}
             className="relative flex cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-medium whitespace-nowrap text-white/95 transition-colors duration-200 hover:bg-white/[0.08] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 lg:px-4"
           >
-            <span>{section.shortLabel || section.label}</span>
+            <span>{section.shortLabel || section.title}</span>
           </button>
         ))}
       </div>

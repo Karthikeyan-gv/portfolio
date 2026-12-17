@@ -2,22 +2,21 @@ import { GlassCard } from '../ui/GlassCard';
 import { SectionHeader } from '../ui/SectionHeader';
 
 /**
- * Professional experience timeline keeping essential role, organization,
- * duration, concrete responsibilities, technologies, and credential reference.
+ * Dynamic professional experience timeline driven by portfolioData.experience.
  */
-export function ExperienceSection({ experience, onBackHome }) {
-  const hasExperience = experience?.length > 0;
+export function ExperienceSection({ sectionMeta, experienceData }) {
+  const items = experienceData?.items || [];
 
   return (
     <section
-      id="experience"
+      id={sectionMeta?.id || 'experience'}
       className="mx-auto w-full max-w-5xl"
     >
-      <SectionHeader index="05" title="Experience" onBackHome={onBackHome} />
+      <SectionHeader index={sectionMeta?.index} title={sectionMeta?.title} />
 
-      {hasExperience ? (
+      {items.length > 0 ? (
         <div className="relative space-y-6 before:absolute before:top-2 before:bottom-2 before:left-3 before:w-px before:bg-gradient-to-b before:from-violet-400/60 before:via-violet-500/25 before:to-transparent sm:before:left-4">
-          {experience.map((item, idx) => (
+          {items.map((item, idx) => (
             <div key={`${item.organization}-${idx}`} className="relative pl-9 sm:pl-12">
               <span
                 aria-hidden="true"
@@ -87,9 +86,20 @@ export function ExperienceSection({ experience, onBackHome }) {
                     )}
 
                     {item.credentialLine && (
-                      <span className="font-mono text-[11px] text-violet-200">
-                        {item.credentialLine}
-                      </span>
+                      item.credentialUrl ? (
+                        <a
+                          href={item.credentialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[11px] text-violet-200 underline decoration-violet-400/50 underline-offset-4 transition-colors hover:text-white"
+                        >
+                          {item.credentialLine} ↗
+                        </a>
+                      ) : (
+                        <span className="font-mono text-[11px] text-violet-200">
+                          {item.credentialLine}
+                        </span>
+                      )
                     )}
                   </div>
                 )}
@@ -100,10 +110,10 @@ export function ExperienceSection({ experience, onBackHome }) {
       ) : (
         <GlassCard className="p-6 sm:p-8">
           <p className="font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
-            Section Ready · Experience
+            {experienceData?.emptyTitle}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-white">
-            Share your internship or experience details (role, organization, duration, technologies, responsibilities, achievements) to populate this timeline.
+            {experienceData?.emptyMessage}
           </p>
         </GlassCard>
       )}

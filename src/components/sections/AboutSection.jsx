@@ -2,24 +2,23 @@ import { GlassCard } from '../ui/GlassCard';
 import { SectionHeader } from '../ui/SectionHeader';
 
 /**
- * HR-ready About Me section ("Behind the Code.") featuring portrait card,
- * structured story, mindset statement, and verified recruiter snapshot.
+ * Dynamic About Me section ("Behind the Code.") driven entirely by portfolioData.about.
  */
-export function AboutSection({ about, profileImage, name, onBackHome }) {
+export function AboutSection({ sectionMeta, about }) {
+  const profileImage = about?.profileImage;
   const hasContent =
     about &&
     (about.paragraphs?.length > 0 || about.lead || about.mission || profileImage);
 
   return (
     <section
-      id="about"
+      id={sectionMeta?.id || 'about'}
       className="mx-auto w-full max-w-5xl"
     >
       <SectionHeader
-        index="02"
-        title="About Me"
+        index={sectionMeta?.index}
+        title={sectionMeta?.title}
         subtitle={about?.subtitle}
-        onBackHome={onBackHome}
       />
 
       {hasContent ? (
@@ -31,7 +30,7 @@ export function AboutSection({ about, profileImage, name, onBackHome }) {
                 <div className="mx-auto mb-5 max-w-[240px] overflow-hidden rounded-2xl border border-violet-400/35 shadow-[0_12px_30px_rgba(0,0,0,0.45)] lg:max-w-none">
                   <img
                     src={profileImage}
-                    alt={about?.fullName || name}
+                    alt={about?.profileAlt || about?.fullName || sectionMeta?.title}
                     loading="lazy"
                     className="aspect-[4/4.2] w-full object-cover object-top"
                   />
@@ -39,9 +38,11 @@ export function AboutSection({ about, profileImage, name, onBackHome }) {
               )}
 
               <div className="text-center lg:text-left">
-                <h3 className="font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
-                  {about?.fullName || name}
-                </h3>
+                {about?.fullName && (
+                  <h3 className="font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
+                    {about.fullName}
+                  </h3>
+                )}
 
                 {about?.headline && (
                   <p className="mt-1 font-mono text-xs tracking-[0.12em] text-violet-200 uppercase">
@@ -66,7 +67,7 @@ export function AboutSection({ about, profileImage, name, onBackHome }) {
             </GlassCard>
           </div>
 
-          {/* Right Column: Narrative & Recruiter Highlights */}
+          {/* Right Column: Narrative & Highlights */}
           <div className="space-y-5 lg:col-span-8">
             <GlassCard hoverable className="p-6 sm:p-8">
               {about?.storyTitle && (
@@ -98,9 +99,11 @@ export function AboutSection({ about, profileImage, name, onBackHome }) {
 
             {about?.highlights?.length > 0 && (
               <GlassCard className="p-5 sm:p-6">
-                <p className="mb-3 font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
-                  Snapshot
-                </p>
+                {about?.highlightsTitle && (
+                  <p className="mb-3 font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
+                    {about.highlightsTitle}
+                  </p>
+                )}
                 <div className="flex flex-wrap gap-2.5">
                   {about.highlights.map((item) => (
                     <span
@@ -119,10 +122,10 @@ export function AboutSection({ about, profileImage, name, onBackHome }) {
       ) : (
         <GlassCard className="p-6 sm:p-8">
           <p className="font-mono text-xs tracking-[0.18em] text-violet-200 uppercase">
-            Section Ready · About Me
+            {about?.emptyTitle}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-white">
-            Share your introduction, background, technical interests, career goals, development journey, and optional profile image to populate this section.
+            {about?.emptyMessage}
           </p>
         </GlassCard>
       )}
