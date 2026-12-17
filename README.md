@@ -23,7 +23,7 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 
 1. **Home (`HeroSection`):** Animated `KARTHIKEYAN` centerpiece, rotating role titles (`Java Developer` → `Aspiring Software Engineer` → `Problem Solver`), quick `Resume` & `Contact` actions, and bottom section dock.
 2. **About Me (`AboutSection`):** Profile portrait, narrative ("Behind the Code."), and recruiter snapshot highlights.
-3. **Skills (`SkillsSection`):** Categorized cards (`Programming Languages`, `Frontend Development`, `Backend Development`, `Databases`, `Tools & Workflow`, `Core CS`) with local SVG logos plus **Coding Profiles** (`LeetCode`, `HackerRank`).
+3. **Skills & Tools (`SkillsSection`):** Categorized cards (`Programming Languages`, `Frontend Development`, `Backend Development`, `Databases`, `Developer Tools`, `CS Fundamentals`) with local SVG logos plus **Coding Profile** (`LeetCode`).
 4. **Projects (`ProjectsSection`):** Browser-framed uncropped project showcases (`Online Job Portal System`, `WhatsApp Web Clone`) with tech stacks, technical highlights, GitHub links, and live demos.
 5. **Experience (`ExperienceSection`):** Virtual Internship timeline (`TheSmartBridge` MERN Full-Stack Intern) with responsibilities, stack tags, and credential ID.
 6. **Education (`EducationSection`):** Academic details (`BE, Computer Science & Engineering` — `Mahendra Engineering College`, `CGPA: 9.18 / 10`; `Senior Secondary (XII)` — `SRM Hr. Sec. School`).

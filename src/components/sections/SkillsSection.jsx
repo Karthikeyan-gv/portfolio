@@ -8,12 +8,12 @@ const DEFAULT_CATEGORIES = [
   'Frontend Development',
   'Backend Development',
   'Databases',
-  'Tools & Workflow',
+  'Developer Tools',
 ];
 
 /**
- * Categorized glassmorphism skills showcase with inline vector logos
- * and verified coding profiles (GitHub, LeetCode, HackerRank).
+ * Categorized glassmorphism skills & tools showcase with inline vector logos
+ * and verified coding profile links.
  */
 export function SkillsSection({ skills, codingProfiles, onBackHome }) {
   const categories =
@@ -26,7 +26,7 @@ export function SkillsSection({ skills, codingProfiles, onBackHome }) {
       id="skills"
       className="mx-auto w-full max-w-5xl"
     >
-      <SectionHeader index="03" title="Skills" onBackHome={onBackHome} />
+      <SectionHeader index="03" title="Skills & Tools" onBackHome={onBackHome} />
 
       <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
         {categories.map((group) => (
@@ -59,10 +59,16 @@ export function SkillsSection({ skills, codingProfiles, onBackHome }) {
       {codingProfiles?.length > 0 && (
         <div className="mt-7 sm:mt-8">
           <h3 className="mb-3.5 font-mono text-xs tracking-[0.2em] text-violet-200 uppercase">
-            Coding Profiles
+            {codingProfiles.length === 1 ? 'Coding Profile' : 'Coding Profiles'}
           </h3>
 
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div
+            className={
+              codingProfiles.length === 1
+                ? 'grid max-w-md gap-4'
+                : 'grid gap-4 sm:grid-cols-2'
+            }
+          >
             {codingProfiles.map((profile) => (
               <a
                 key={profile.label}

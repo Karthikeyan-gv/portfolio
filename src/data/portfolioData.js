@@ -24,7 +24,7 @@ export const portfolioData = {
   sections: [
     { id: 'home', label: 'Home', shortLabel: 'Home' },
     { id: 'about', label: 'About Me', shortLabel: 'About' },
-    { id: 'skills', label: 'Skills', shortLabel: 'Skills' },
+    { id: 'skills', label: 'Skills & Tools', shortLabel: 'Skills' },
     { id: 'projects', label: 'Projects', shortLabel: 'Projects' },
     { id: 'experience', label: 'Experience', shortLabel: 'Experience' },
     { id: 'education', label: 'Education', shortLabel: 'Education' },
@@ -57,26 +57,26 @@ export const portfolioData = {
   skills: [
     {
       category: 'Programming Languages',
-      items: ['C', 'Java', 'Python', 'JavaScript'],
+      items: ['Java', 'JavaScript', 'C', 'Python'],
     },
     {
       category: 'Frontend Development',
-      items: ['HTML', 'CSS', 'Bootstrap', 'React.js'],
+      items: ['HTML', 'CSS', 'React.js', 'Bootstrap'],
     },
     {
       category: 'Backend Development',
-      items: ['Node.js', 'Express.js', 'Spring Boot', 'REST APIs'],
+      items: ['Spring Boot', 'Node.js', 'Express.js', 'REST APIs'],
     },
     {
       category: 'Databases',
-      items: ['MongoDB', 'MySQL'],
+      items: ['MySQL', 'MongoDB'],
     },
     {
-      category: 'Tools & Workflow',
+      category: 'Developer Tools',
       items: ['Git', 'GitHub', 'Postman'],
     },
     {
-      category: 'Core CS',
+      category: 'CS Fundamentals',
       items: ['DSA', 'OOP'],
     },
   ],
@@ -84,24 +84,19 @@ export const portfolioData = {
   codingProfiles: [
     {
       label: 'LeetCode',
-      hint: 'Algorithms & problem solving',
+      hint: 'DSA & Problem Solving',
       display: 'leetcode.com/u/Karthikeyan-gv',
       url: 'https://leetcode.com/u/Karthikeyan-gv/',
     },
-    {
-      label: 'HackerRank',
-      hint: 'Coding & DSA practice',
-      display: 'hackerrank.com/karthikeyangv',
-      url: 'https://www.hackerrank.com/karthikeyangv',
-    },
   ],
 
+  // Keep project descriptions and feature bullets user-focused & HR-friendly (avoid deep implementation jargon)
   projects: [
     {
       name: 'Online Job Portal System',
       date: 'Full-Stack · Java & React',
       description:
-        'A full-stack recruitment platform with multi-role access control (Job Seeker, Employer, Admin), JWT authentication, dynamic job search, and an interactive Kanban hiring pipeline.',
+        'A full-stack hiring platform connecting job seekers and employers with secure role-based login, smart job filtering, and candidate tracking.',
       technologies: [
         'Java 17',
         'Spring Boot',
@@ -113,10 +108,10 @@ export const portfolioData = {
         'REST APIs',
       ],
       features: [
-        'Role-based access control (Job Seeker, Employer, Admin) secured with Spring Security, JWT, and BCrypt hashing.',
-        'Multi-filter job search (keyword, location, mode, category, salary) powered by JPA Specification & pagination.',
-        'Candidate workflow with resume management, one-click applications, status tracking, and skill-based job recommendations.',
-        'Employer Kanban recruitment pipeline with status audit history plus Admin analytics and moderation console.',
+        '3 roles — Job Seeker, Employer, and Admin — with secure login using JWT.',
+        'Job search with filters for location, job type, salary, and category.',
+        'Job seekers can upload their resume, apply in one click, and track application status.',
+        'Employers get a Kanban board to manage candidates, while Admins get platform analytics.',
       ],
       screenshot: jobPortalScreenshot,
       githubUrl: 'https://github.com/Karthikeyan-gv/online-job-portal-system',
@@ -126,13 +121,13 @@ export const portfolioData = {
       name: 'WhatsApp Web Clone',
       date: 'React SPA',
       description:
-        'A responsive WhatsApp Web interface built with React and Vite, structured with nested layouts, dynamic parameterized routing, and modular view components.',
+        'A responsive WhatsApp Web interface built with React, letting users browse chats, status updates, calls, channels, and communities smoothly across devices.',
       technologies: ['React.js', 'React Router', 'Bootstrap', 'Axios', 'Vite'],
       features: [
-        'Dynamic multi-route navigation (Chats, Status, Calls, Channels, Communities, and Profile) via React Router.',
-        'Dual-layout architecture separating persistent sidebar navigation from full-screen Status viewing.',
-        'Custom reusable data-fetching hook (useFetch) powered by Axios with fallback error boundary handling.',
-        'Responsive WhatsApp Web UI crafted with Bootstrap 5 & Bootstrap Icons, deployed on Vercel.',
+        'Chats, Status, Calls, Channels, and Communities pages built with React Router.',
+        'Interactive chat list, search bar, and messaging window using reusable components.',
+        'Data loaded cleanly using a custom Axios hook with fallback error handling.',
+        'Responsive UI built with Bootstrap and deployed live on Vercel.',
       ],
       screenshot: whatsappScreenshot,
       githubUrl: 'https://github.com/Karthikeyan-gv/whatsapp-clone',
@@ -140,19 +135,25 @@ export const portfolioData = {
     },
   ],
 
+  /*
+   * Internship template for all current & future roles:
+   * - role / organization / location / duration
+   * - 4 crisp action bullets: Built [Project], Developed [Backend/API], Created [Frontend/UI], Implemented [Auth/Feature + impact]
+   * - technologies (up to 5 tags) + credentialLine (Certificate ID)
+   */
   experience: [
     {
       role: 'Full Stack Development Intern',
       organization: 'TheSmartBridge · Virtual Internship Program',
-      location: 'Tamil Nadu, India · Remote (nasscom futureSkills prime & MongoDB)',
-      duration: 'Jul 06, 2026 – Aug 06, 2026',
+      location: 'Remote',
+      duration: 'Jul 2026 – Aug 2026',
       credentialLine: 'Certificate ID: VIP-FSD-2026-4452 · Issued Sep 16, 2026',
       summary: '',
       responsibilities: [
-        'Worked with MongoDB and database design for data storage and management.',
-        'Developed backend applications and REST APIs using Node.js and Express.js.',
-        'Built responsive frontend interfaces using React.js.',
-        'Implemented authentication concepts for secure application access.',
+        'Built ShopEZ, a full-stack e-commerce app with login, product listing, cart, and order flow.',
+        'Developed REST APIs with Node.js + Express.js and stored data in MongoDB.',
+        'Created responsive frontend with React.js and connected it to backend APIs.',
+        'Implemented JWT-based authentication for secure login.',
       ],
       achievements: [],
       technologies: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'REST APIs'],
