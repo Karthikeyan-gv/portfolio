@@ -1,7 +1,7 @@
 /**
  * Minimal responsive top bar.
- * On Home: shows the quiet K. monogram and top-right recruiter quick actions (Resume & Contact).
- * Inside sections: shows K. KARTHIKEYAN on the left and a pinned Back to Home button on the right
+ * On Home: keeps top-left clear and shows quick actions (Resume & Contact) on top-right.
+ * Inside sections: shows clean KARTHIKEYAN wordmark on top-left and a pinned Back to Home button on top-right
  * so returning Home stays visible regardless of scroll position.
  */
 export function TopBar({ introStage, showHomeNav, onNavigate }) {
@@ -14,26 +14,23 @@ export function TopBar({ introStage, showHomeNav, onNavigate }) {
 
   return (
     <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-4 py-4 sm:px-8 sm:py-6 lg:px-10 lg:py-7">
-      {/* Monogram identity (returns to Home) */}
-      <a
-        href="#home"
-        onClick={(e) => handleNavClick(e, 'home')}
-        className={`group inline-flex items-center gap-2.5 rounded-full transition-[opacity,transform] duration-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
-          !introComplete
-            ? 'pointer-events-none opacity-0 -translate-y-1'
-            : 'opacity-100 translate-y-0'
-        }`}
-        aria-label="KARTHIKEYAN Home"
-      >
-        <span className="glass-pill flex h-8 w-8 items-center justify-center rounded-full font-display text-[11px] font-bold tracking-wider text-white transition-transform duration-300 group-hover:scale-105 sm:h-9 sm:w-9 sm:text-xs">
-          K<span className="text-violet-400">.</span>
-        </span>
-        {!showHomeNav && (
-          <span className="hidden font-mono text-[11px] tracking-[0.26em] text-white uppercase sm:inline-block">
-            KARTHIKEYAN
-          </span>
-        )}
-      </a>
+      {/* Brand identity inside sections only (hidden on Home) */}
+      {!showHomeNav ? (
+        <a
+          href="#home"
+          onClick={(e) => handleNavClick(e, 'home')}
+          className={`inline-flex items-center rounded-full py-1 font-mono text-[11px] font-medium tracking-[0.24em] text-white uppercase transition-[opacity,transform,color] duration-300 hover:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 sm:text-xs ${
+            !introComplete
+              ? 'pointer-events-none opacity-0 -translate-y-1'
+              : 'opacity-100 translate-y-0'
+          }`}
+          aria-label="KARTHIKEYAN Home"
+        >
+          KARTHIKEYAN
+        </a>
+      ) : (
+        <span aria-hidden="true" />
+      )}
 
       {/* Right actions: Resume & Contact on Home, pinned Back to Home inside any section */}
       {introComplete && (

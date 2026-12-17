@@ -261,19 +261,31 @@ export function App() {
           tagline={portfolioData.identity.tagline}
         />
 
-        {/* Active Section Stage positioned cleanly below TopBar so content never overlaps K. KARTHIKEYAN */}
+        {/* Active Section Stage positioned below TopBar with smooth top-edge scroll fade */}
         {displayedSection !== 'home' && (
           <div
-            ref={stageRef}
-            className={`absolute inset-x-0 top-16 bottom-0 z-20 overflow-y-auto px-4 pt-2 pb-10 transition-[opacity,transform] duration-300 ease-out sm:top-22 sm:px-8 sm:pt-4 sm:pb-12 lg:top-24 ${
-              sectionVisible
-                ? 'translate-y-0 scale-100 opacity-100'
-                : 'pointer-events-none translate-y-4 scale-[0.98] opacity-0'
+            className={`absolute inset-x-0 top-14 bottom-0 z-20 sm:top-16 lg:top-18 ${
+              sectionVisible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000000 44px, #000000 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0px, rgba(0, 0, 0, 0.35) 16px, #000000 44px, #000000 100%)',
+            }}
           >
-            <div className="flex min-h-full flex-col">
-              <div className="my-auto w-full py-2">
-                {renderSection()}
+            <div
+              ref={stageRef}
+              className={`h-full w-full overflow-y-auto px-4 pt-9 pb-10 transition-[opacity,transform] duration-300 ease-out sm:px-8 sm:pt-11 sm:pb-12 ${
+                sectionVisible
+                  ? 'translate-y-0 scale-100 opacity-100'
+                  : 'translate-y-4 scale-[0.98] opacity-0'
+              }`}
+            >
+              <div className="flex min-h-full flex-col">
+                <div className="my-auto w-full py-2">
+                  {renderSection()}
+                </div>
               </div>
             </div>
           </div>

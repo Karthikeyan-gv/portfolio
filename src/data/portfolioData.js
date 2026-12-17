@@ -36,16 +36,17 @@ export const portfolioData = {
   about: {
     subtitle: 'Behind the Code.',
     fullName: 'KARTHIKEYAN G',
-    headline: 'Computer Science Engineering Student',
+    headline: 'CSE Student',
     mission: '',
     motto: '',
-    lead: "I'm Karthikeyan — someone who enjoys turning curiosity into creation.",
+    lead: "I'm Karthikeyan, a CSE student and aspiring Software Engineer focused on Java development.",
     paragraphs: [
-      'My journey into technology started with exploring how software works and how simple ideas become practical digital experiences. Today, I focus on Java, full-stack web development, and problem-solving with Data Structures and Algorithms.',
-      'For me, development is not just about writing code — it is about understanding the problem, choosing the right approach, and building applications that make a difference.',
+      'I focus on building practical, real-world applications with Java, Spring Boot, SQL, and React — from clean backend APIs to simple, usable frontend interfaces.',
+      "I built ShopEZ, a MERN-based e-commerce application with user authentication, product listing, cart management, REST APIs, and database integration. I've also built backend applications using Java + Spring Boot with MySQL, focusing on clean structure, proper API design, and maintainable code.",
+      "I'm continuously strengthening my skills in Java, Data Structures & Algorithms, Spring Boot, SQL, and Full-Stack Development.",
     ],
     closingStatement:
-      "I don't aim to know everything. I aim to keep learning, keep building, and become better at what I do.",
+      'Currently open to Java Developer Internships, Software Engineering Internships, and entry-level opportunities.',
     highlights: [
       'BE in CSE (2024 – 2028) · CGPA 9.18/10',
       'Full Stack (MERN) Intern · TheSmartBridge',

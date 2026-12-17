@@ -34,12 +34,8 @@ function AnimatedRoleText({ roles, active }) {
   return (
     <p
       aria-live="polite"
-      className="inline-flex min-h-[1.6rem] items-center justify-center gap-2.5 font-mono text-[11px] font-medium tracking-[0.2em] text-white uppercase sm:text-sm sm:tracking-[0.26em]"
+      className="inline-flex min-h-[1.6rem] items-center justify-center font-mono text-[11px] font-medium tracking-[0.2em] text-white uppercase sm:text-sm sm:tracking-[0.26em]"
     >
-      <span
-        aria-hidden="true"
-        className="h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"
-      />
       <span
         className="inline-block transition-[opacity,transform] duration-300 ease-out"
         style={{
