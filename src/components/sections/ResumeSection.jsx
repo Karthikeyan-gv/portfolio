@@ -51,7 +51,7 @@ export function ResumeSection({ sectionMeta, resumeData }) {
                   <a
                     href={pdfPath}
                     download={fileName}
-                    className="inline-flex items-center gap-2 rounded-full border border-violet-400/60 bg-violet-500/28 px-6 py-3 font-mono text-xs font-medium tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300 hover:bg-violet-500/45 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+                    className="cta-primary inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs font-medium tracking-[0.16em] text-white uppercase transition-[border-color,box-shadow,background] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400"
                   >
                     <span>{resumeData.downloadLabel}</span>
                     <span aria-hidden="true">↓</span>

@@ -59,7 +59,7 @@ export function TopBar({
           <button
             type="button"
             onClick={() => onNavigate?.('home')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-violet-400/50 bg-violet-500/22 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/80 hover:bg-violet-500/36 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:px-4 sm:text-[11px]"
+            className="cta-primary inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-white uppercase transition-[border-color,box-shadow,background] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 sm:px-4 sm:text-[11px]"
           >
             <span aria-hidden="true">←</span>
             <span>{backHomeLabel}</span>

@@ -9,11 +9,12 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0"
       style={{
-        backgroundColor: '#05040A',
+        backgroundColor: '#05020C',
         backgroundImage: [
-          'radial-gradient(ellipse 65% 55% at 15% 15%, rgba(139, 92, 246, 0.24) 0%, rgba(91, 33, 182, 0.08) 45%, transparent 72%)',
-          'radial-gradient(ellipse 60% 55% at 86% 85%, rgba(168, 85, 247, 0.2) 0%, rgba(76, 29, 149, 0.07) 45%, transparent 72%)',
-          'radial-gradient(ellipse 75% 55% at 50% 48%, rgba(124, 58, 237, 0.16) 0%, rgba(44, 20, 86, 0.24) 48%, #05040A 100%)',
+          'radial-gradient(ellipse 60% 52% at 15% 20%, rgba(109, 40, 217, 0.6) 0%, rgba(76, 29, 149, 0.3) 44%, transparent 74%)',
+          'radial-gradient(ellipse 58% 50% at 84% 84%, rgba(147, 51, 234, 0.5) 0%, rgba(107, 33, 168, 0.24) 45%, transparent 75%)',
+          'radial-gradient(ellipse 75% 50% at 46% 52%, rgba(91, 33, 182, 0.28) 0%, rgba(59, 7, 100, 0.24) 48%, transparent 78%)',
+          'radial-gradient(ellipse 100% 95% at 50% 50%, transparent 42%, rgba(5, 2, 12, 0.9) 100%)',
         ].join(', '),
       }}
     />

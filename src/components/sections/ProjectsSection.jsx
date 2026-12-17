@@ -123,8 +123,8 @@ export function ProjectsSection({ sectionMeta, projectsData }) {
                               rel="noopener noreferrer"
                               className={
                                 link.primary
-                                  ? 'rounded-full border border-violet-400/55 bg-violet-500/25 px-4 py-2 font-mono text-xs text-white transition-colors hover:bg-violet-500/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400'
-                                  : 'glass-pill rounded-full px-4 py-2 font-mono text-xs text-violet-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400'
+                                  ? 'cta-primary rounded-full px-4 py-2 font-mono text-xs text-white transition-[border-color,box-shadow,background] focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400'
+                                  : 'glass-pill rounded-full px-4 py-2 font-mono text-xs text-violet-200 transition-colors hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400'
                               }
                             >
                               {link.label}

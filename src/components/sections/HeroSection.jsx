@@ -195,8 +195,8 @@ export function HeroSection({
         className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-88"
         style={{
           background: isArtYellow
-            ? 'radial-gradient(ellipse at center, rgba(255, 224, 20, 0.14) 0%, rgba(139, 92, 246, 0.1) 42%, transparent 72%)'
-            : 'radial-gradient(ellipse at center, rgba(168, 85, 247, 0.18) 0%, rgba(88, 28, 135, 0.08) 45%, transparent 72%)',
+            ? 'radial-gradient(ellipse at center, rgba(255, 224, 20, 0.16) 0%, rgba(139, 92, 246, 0.14) 42%, transparent 72%)'
+            : 'radial-gradient(ellipse at center, rgba(147, 51, 234, 0.24) 0%, rgba(109, 40, 217, 0.12) 45%, transparent 72%)',
         }}
       />
 
@@ -209,7 +209,7 @@ export function HeroSection({
         <div className="inline-flex max-w-full flex-col items-start">
           {greeting && (
             <p
-              className={`mb-2 pl-0.5 font-sans text-sm font-medium tracking-[0.12em] text-violet-200 transition-[opacity,transform] duration-500 ease-out sm:mb-3 sm:text-base ${
+              className={`mb-2 pl-0.5 font-sans text-sm font-medium tracking-[0.12em] text-violet-100 transition-[opacity,transform] duration-500 ease-out sm:mb-3 sm:text-base ${
                 heroReady
                   ? 'translate-y-0 opacity-100'
                   : '-translate-y-2 opacity-0 pointer-events-none'
@@ -293,16 +293,16 @@ export function HeroSection({
           </h1>
         </div>
 
-        {/* Subtle geometric violet hairline accent */}
+        {/* Crisp luminous violet hairline divider */}
         <div
           aria-hidden="true"
           className={`mt-5 flex items-center justify-center gap-2.5 transition-opacity duration-500 sm:mt-8 sm:gap-3 md:mt-9 ${
             heroReady ? 'w-36 opacity-100 sm:w-56 md:w-64' : 'w-10 opacity-0'
           }`}
         >
-          <span className="h-px flex-1 bg-gradient-to-r from-transparent to-violet-400/60" />
-          <span className="h-1.5 w-1.5 rotate-45 border border-violet-300/80 bg-violet-500/40" />
-          <span className="h-px flex-1 bg-gradient-to-l from-transparent to-violet-400/60" />
+          <span className="h-px flex-1 bg-gradient-to-r from-transparent via-violet-400/65 to-violet-300/90" />
+          <span className="h-1.5 w-1.5 rotate-45 border border-violet-200 bg-violet-400 shadow-[0_0_8px_rgba(167,139,250,0.8)]" />
+          <span className="h-px flex-1 bg-gradient-to-l from-transparent via-violet-400/65 to-violet-300/90" />
         </div>
 
         {/* Animated roles / roleTitle, optional tagline, and centered CTA buttons */}
@@ -329,9 +329,9 @@ export function HeroSection({
               </p>
             )}
 
-            {/* Centered Hero CTA buttons (stacked on mobile, side-by-side on md+) */}
+            {/* Centered Hero CTA buttons sharing identical electric-purple styling */}
             {actionButtons.length > 0 && (
-              <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:mt-7 md:flex-row md:gap-4">
+              <div className="mt-6 flex flex-col items-center justify-center gap-3.5 sm:mt-7 md:flex-row md:gap-4">
                 {actionButtons.map((btn) => (
                   <a
                     key={btn.id}
@@ -341,7 +341,7 @@ export function HeroSection({
                       e.preventDefault();
                       onNavigate?.(btn.id);
                     }}
-                    className="rounded-full border border-violet-400/50 bg-violet-500/24 px-6 py-2.5 font-mono text-xs font-medium whitespace-nowrap tracking-[0.16em] text-white uppercase transition-colors duration-200 hover:border-violet-300/75 hover:bg-violet-500/38 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 sm:px-7 sm:py-3"
+                    className="cta-primary rounded-full px-6 py-2.5 font-mono text-xs font-medium whitespace-nowrap tracking-[0.16em] text-white uppercase transition-[border-color,box-shadow,background] duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 sm:px-7 sm:py-3"
                   >
                     {btn.label}
                   </a>
