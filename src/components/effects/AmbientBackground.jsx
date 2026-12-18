@@ -1,13 +1,25 @@
 /**
  * Single-element zero-overhead atmospheric background.
- * Uses pure layered CSS gradients with zero blur filters, zero infinite animations,
- * and zero extra DOM layers so zooming and scrolling stay at 100% native framerate.
+ * Stays pure pitch-black during initial load & ARTIST pan, flickers alive in lockstep
+ * with the IST flicker-out sequence (pure GPU opacity keyframes, zero blur filters).
  */
-export function AmbientBackground() {
+export function AmbientBackground({ introStage = 'complete' }) {
+  const isSettled =
+    introStage === 'hold-art' ||
+    introStage === 'reveal' ||
+    introStage === 'complete';
+  const isFlickering = introStage === 'flicker';
+
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0"
+      className={`pointer-events-none fixed inset-0 z-0 ${
+        isSettled
+          ? 'opacity-100'
+          : isFlickering
+            ? 'animate-bg-flicker-in'
+            : 'opacity-0'
+      }`}
       style={{
         backgroundColor: '#05020C',
         backgroundImage: [

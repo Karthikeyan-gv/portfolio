@@ -178,6 +178,7 @@ export function HeroSection({
   const showNameEdges = introStage === 'reveal' || introStage === 'complete';
   const isArtYellow = introStage !== 'complete';
   const heroReady = introStage === 'complete';
+  const showAmbientHalo = introStage !== 'idle' && introStage !== 'artist';
 
   return (
     <section
@@ -189,10 +190,12 @@ export function HeroSection({
           : 'pointer-events-none opacity-0 scale-[0.97]'
       }`}
     >
-      {/* Central atmospheric halo behind the name (pure radial gradient, zero blur filter) */}
+      {/* Central atmospheric halo behind the name (stays dark during initial ARTIST pan) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-72 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-88"
+        className={`pointer-events-none absolute top-1/2 left-1/2 h-72 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 rounded-full transition-opacity duration-500 sm:h-88 ${
+          showAmbientHalo ? 'opacity-100' : 'opacity-0'
+        }`}
         style={{
           background: isArtYellow
             ? 'radial-gradient(ellipse at center, rgba(255, 224, 20, 0.16) 0%, rgba(139, 92, 246, 0.14) 42%, transparent 72%)'

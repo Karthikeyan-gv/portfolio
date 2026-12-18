@@ -208,8 +208,8 @@ export function App() {
   };
 
   return (
-    <div className="relative h-screen h-[100dvh] w-full overflow-hidden bg-[#05040A] text-white">
-      <AmbientBackground />
+    <div className="relative h-screen h-[100dvh] w-full overflow-hidden bg-black text-white">
+      <AmbientBackground introStage={introStage} />
 
       <TopBar
         introStage={introStage}
