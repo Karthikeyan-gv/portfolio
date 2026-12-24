@@ -1,13 +1,17 @@
 /**
  * Minimal responsive top bar driven by portfolioData.site & navigation.sections.
- * On Home (all devices): keeps top-left clear and slides plain-text Contact smoothly down from the top edge.
- * Inside sections: shows brandName on top-left and a pinned Back to Home button on top-right.
+ * On Home (all devices): slides the glass K logo in at top-left and plain-text Contact at top-right.
+ * Inside sections: hides Home logo, shows brandName on top-left and pinned Back to Home on top-right.
  */
 export function TopBar({
   introStage,
   showHomeNav,
   brandName,
+  brandLogo,
+  brandLogoAlt,
   backHomeLabel,
+  logo,
+  logoAlt,
   topActions = [],
   onNavigate,
 }) {
@@ -20,21 +24,129 @@ export function TopBar({
 
   return (
     <header className="fixed top-0 right-0 left-0 z-30 flex items-center justify-between px-5 py-5 sm:px-8 sm:py-6 md:px-10 lg:px-14 lg:py-8">
-      {/* Brand identity inside sections only (hidden on Home) */}
-      {!showHomeNav && brandName ? (
-        <a
-          href="#home"
-          onClick={(e) => handleNavClick(e, 'home')}
-          className={`inline-flex items-center rounded-full py-1 font-mono text-[11px] font-medium tracking-[0.24em] text-white uppercase transition-opacity duration-300 hover:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 sm:text-xs ${
-            !introComplete ? 'pointer-events-none opacity-0' : 'opacity-100'
-          }`}
-          aria-label={`${brandName} Home`}
-        >
-          {brandName}
-        </a>
-      ) : (
-        <span aria-hidden="true" />
-      )}
+      {/* Left slot: Home-only glass K logo (slides down on Home) vs section-only brandName */}
+      <div className="relative flex min-h-[2.75rem] items-center">
+        {logo && (
+          <div
+            aria-hidden={!showHomeNav}
+            style={{
+              transform: showHomeNav ? 'translate3d(0, 0, 0)' : 'translate3d(0, -96px, 0)',
+              opacity: showHomeNav ? 1 : 0,
+              transition: 'transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease-out',
+            }}
+            className="pointer-events-none absolute inset-y-0 left-0 flex items-center select-none md:ml-4 lg:ml-6"
+          >
+            <div className="relative h-11 w-11 sm:h-12 sm:w-12 lg:h-14 lg:w-14">
+              <img
+                src={logo}
+                alt={logoAlt || ''}
+                draggable={false}
+                className="relative h-full w-full object-contain"
+              />
+              {/* Alpha-masked white sweep wrapped in outer drop-shadow so ONLY the sweeping band radiates outward */}
+              {showHomeNav && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    filter:
+                      'drop-shadow(0 0 5px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 12px rgba(255, 255, 255, 0.55))',
+                  }}
+                >
+                  <div
+                    className="h-full w-full overflow-hidden"
+                    style={{
+                      WebkitMaskImage: `url(${logo})`,
+                      maskImage: `url(${logo})`,
+                      WebkitMaskSize: 'contain',
+                      maskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'center',
+                      maskPosition: 'center',
+                    }}
+                  >
+                    <span
+                      className="animate-logo-gloss-sweep relative block h-[56%] w-full mix-blend-plus-lighter"
+                      style={{
+                        background:
+                          'linear-gradient(174deg, transparent 0%, rgba(255, 255, 255, 0.32) 26%, rgba(255, 255, 255, 1) 44%, #ffffff 50%, rgba(255, 255, 255, 1) 56%, rgba(255, 255, 255, 0.32) 74%, transparent 100%)',
+                      }}
+                    >
+                      <span
+                        className="absolute inset-x-0 top-[28%] h-[44%] mix-blend-plus-lighter"
+                        style={{
+                          background:
+                            'linear-gradient(174deg, transparent 0%, rgba(255, 255, 255, 0.85) 50%, transparent 100%)',
+                        }}
+                      />
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {!showHomeNav && (brandLogo || brandName) ? (
+          <a
+            href="#home"
+            onClick={(e) => handleNavClick(e, 'home')}
+            className={`inline-flex items-center rounded-lg py-0.5 transition-opacity duration-300 hover:opacity-85 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
+              !introComplete ? 'pointer-events-none opacity-0' : 'opacity-100'
+            }`}
+            aria-label={`${brandName || 'Portfolio'} Home`}
+          >
+            {brandLogo ? (
+              <div className="relative h-8 sm:h-9 lg:h-10">
+                <img
+                  src={brandLogo}
+                  alt={brandLogoAlt || brandName || 'Karthikeyan G'}
+                  draggable={false}
+                  className="h-full w-auto object-contain opacity-80"
+                />
+                {/* Gentle left-to-right white glow sweeping calmly across karthikeyan G */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    filter:
+                      'drop-shadow(0 0 4px rgba(255, 255, 255, 0.85)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.42))',
+                  }}
+                >
+                  <div
+                    className="h-full w-full overflow-hidden"
+                    style={{
+                      WebkitMaskImage: `url(${brandLogo})`,
+                      maskImage: `url(${brandLogo})`,
+                      WebkitMaskSize: 'contain',
+                      maskSize: 'contain',
+                      WebkitMaskRepeat: 'no-repeat',
+                      maskRepeat: 'no-repeat',
+                      WebkitMaskPosition: 'left center',
+                      maskPosition: 'left center',
+                    }}
+                  >
+                    <span
+                      className="animate-wordmark-gloss-sweep block h-full w-[28%] mix-blend-plus-lighter"
+                      style={{
+                        background:
+                          'linear-gradient(104deg, transparent 0%, rgba(255, 255, 255, 0.28) 28%, rgba(255, 255, 255, 1) 50%, rgba(255, 255, 255, 0.28) 72%, transparent 100%)',
+                      }}
+                    />
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <span className="font-mono text-[11px] font-medium tracking-[0.24em] text-white uppercase sm:text-xs">
+                {brandName}
+              </span>
+            )}
+          </a>
+        ) : (
+          <span aria-hidden="true" />
+        )}
+      </div>
 
       {/* Right actions: Home Contact slides down from top edge without layout shift */}
       <div className="relative flex min-h-[2.25rem] items-center justify-end">

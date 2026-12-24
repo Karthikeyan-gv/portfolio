@@ -47,7 +47,7 @@ A modern, minimalist, dark-themed personal developer portfolio built with **Reac
 ```text
 portfolio/
 ├── public/
-│   ├── favicon.svg                  # Custom K monogram browser tab icon
+│   ├── favicon.png                  # Custom K monogram browser tab icon
 │   └── Karthikeyan_G_Resume.pdf     # Downloadable & previewable PDF resume
 ├── src/
 │   ├── assets/                     # Locally bundled images (profile & project screenshots)

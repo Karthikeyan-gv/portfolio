@@ -1,4 +1,6 @@
 import profilePhoto from '../assets/profile.jpg';
+import kLogo from '../assets/k-logo.png';
+import wordmarkLogo from '../assets/karthikeyan-wordmark.png';
 import jobPortalScreenshot from '../assets/job-portal.jpg';
 import whatsappScreenshot from '../assets/whatsapp-clone.jpg';
 
@@ -7,6 +9,8 @@ import whatsappScreenshot from '../assets/whatsapp-clone.jpg';
  * Add or swap images / PDF files here — all sections reference this map.
  */
 export const portfolioAssets = {
+  kLogo,
+  wordmarkLogo,
   profilePhoto,
   jobPortalScreenshot,
   whatsappScreenshot,
@@ -23,6 +27,10 @@ export const portfolioData = {
     title: 'Karthikeyan G',
     brandName: 'KARTHIKEYAN',
     backHomeLabel: 'Back to Home',
+    logo: portfolioAssets.kLogo,
+    logoAlt: 'Karthikeyan G glass K logo',
+    brandLogo: portfolioAssets.wordmarkLogo,
+    brandLogoAlt: 'Karthikeyan G wordmark',
   },
 
   navigation: {

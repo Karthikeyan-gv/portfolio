@@ -20,11 +20,35 @@ import { portfolioData } from './data/portfolioData';
  * instead of closing or leaving the tab.
  */
 export function App() {
-  const [fontsReady, setFontsReady] = useState(false);
-  const [introStage, setIntroStage] = useState('idle');
-  const [activeSection, setActiveSection] = useState('home');
-  const [displayedSection, setDisplayedSection] = useState('home');
-  const [sectionVisible, setSectionVisible] = useState(false);
+  const validSectionIds = useRef(
+    new Set((portfolioData.navigation?.sections || []).map((s) => s.id))
+  );
+
+  const getHashSectionId = () => {
+    const hashId = window.location.hash.replace(/^#/, '').trim();
+    return hashId && hashId !== 'home' && validSectionIds.current.has(hashId)
+      ? hashId
+      : null;
+  };
+
+  const initialHashSection = useRef(
+    typeof window !== 'undefined' ? getHashSectionId() : null
+  );
+  const canNavigateBackRef = useRef(false);
+
+  const [fontsReady, setFontsReady] = useState(Boolean(initialHashSection.current));
+  const [introStage, setIntroStage] = useState(
+    initialHashSection.current ? 'complete' : 'idle'
+  );
+  const [activeSection, setActiveSection] = useState(
+    initialHashSection.current || 'home'
+  );
+  const [displayedSection, setDisplayedSection] = useState(
+    initialHashSection.current || 'home'
+  );
+  const [sectionVisible, setSectionVisible] = useState(
+    Boolean(initialHashSection.current)
+  );
 
   const introTimersRef = useRef([]);
   const navTimersRef = useRef([]);
@@ -40,11 +64,11 @@ export function App() {
       clearNavTimers();
 
       if (targetId === 'home') {
+        setActiveSection('home');
         setSectionVisible(false);
         navTimersRef.current = [
           window.setTimeout(() => {
             setDisplayedSection('home');
-            setActiveSection('home');
           }, 280),
         ];
         return;
@@ -62,18 +86,25 @@ export function App() {
     [clearNavTimers]
   );
 
-  // Initialize base Home history state & handle browser Back/Forward buttons
+  // Initialize history state (preserving direct #section deep links) & handle Back/Forward
   useEffect(() => {
+    const startSection = initialHashSection.current || 'home';
     if (!window.history.state?.section) {
       window.history.replaceState(
-        { section: 'home' },
+        { section: startSection },
         '',
-        window.location.pathname + window.location.search
+        startSection === 'home'
+          ? window.location.pathname + window.location.search
+          : `${window.location.pathname}${window.location.search}#${startSection}`
       );
     }
 
     const handlePopState = (event) => {
-      const targetId = event.state?.section || 'home';
+      const hashTarget = getHashSectionId();
+      const targetId = event.state?.section || hashTarget || 'home';
+      if (targetId === 'home') {
+        canNavigateBackRef.current = false;
+      }
       applySectionView(targetId);
     };
 
@@ -81,8 +112,14 @@ export function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [applySectionView]);
 
-  // Opening ARTIST -> ART -> KARTHIKEYAN intro sequence on initial load
+  // Opening ARTIST -> ART -> KARTHIKEYAN intro sequence (skipped if deep-linked directly to a section)
   useEffect(() => {
+    if (initialHashSection.current) {
+      return () => {
+        clearNavTimers();
+      };
+    }
+
     let cancelled = false;
 
     const startSequence = () => {
@@ -130,17 +167,30 @@ export function App() {
   const navigateToSection = useCallback(
     (targetId) => {
       if (introStage !== 'complete') return;
-      if (targetId === activeSection && displayedSection === targetId) return;
+      if (targetId === activeSection && (targetId === 'home' || displayedSection === targetId)) {
+        return;
+      }
 
       if (targetId === 'home') {
-        if (window.history.state?.section && window.history.state.section !== 'home') {
+        if (
+          canNavigateBackRef.current &&
+          window.history.state?.section &&
+          window.history.state.section !== 'home'
+        ) {
+          canNavigateBackRef.current = false;
           window.history.back();
         } else {
+          window.history.replaceState(
+            { section: 'home' },
+            '',
+            window.location.pathname + window.location.search
+          );
           applySectionView('home');
         }
         return;
       }
 
+      canNavigateBackRef.current = true;
       window.history.pushState({ section: targetId }, '', `#${targetId}`);
       applySectionView(targetId);
     },
@@ -215,7 +265,11 @@ export function App() {
         introStage={introStage}
         showHomeNav={isOnHomePage}
         brandName={portfolioData.site?.brandName}
+        brandLogo={portfolioData.site?.brandLogo}
+        brandLogoAlt={portfolioData.site?.brandLogoAlt}
         backHomeLabel={portfolioData.site?.backHomeLabel}
+        logo={portfolioData.site?.logo}
+        logoAlt={portfolioData.site?.logoAlt}
         topActions={topActions}
         onNavigate={navigateToSection}
       />
@@ -246,7 +300,7 @@ export function App() {
           >
             <div
               ref={stageRef}
-              className={`h-full w-full overflow-y-auto px-4 pt-9 pb-10 transition-[opacity,transform] duration-300 ease-out sm:px-8 sm:pt-11 sm:pb-12 ${
+              className={`h-full w-full overflow-y-auto px-4 pt-9 pb-10 transition-[opacity,translate,scale] duration-300 ease-out sm:px-8 sm:pt-11 sm:pb-12 ${
                 sectionVisible
                   ? 'translate-y-0 scale-100 opacity-100'
                   : 'translate-y-4 scale-[0.98] opacity-0'

@@ -9,16 +9,23 @@ function AnimatedRoleText({ roles, active }) {
   const [phase, setPhase] = useState('visible');
 
   useEffect(() => {
-    if (!active || !roles?.length || roles.length < 2) return undefined;
+    if (!active || !roles?.length || roles.length < 2) {
+      setPhase('visible');
+      return undefined;
+    }
 
     let switchTimerId = null;
+    let rafId1 = null;
+    let rafId2 = null;
     const intervalId = window.setInterval(() => {
       setPhase('exiting');
       switchTimerId = window.setTimeout(() => {
         setIndex((prev) => (prev + 1) % roles.length);
         setPhase('entering');
-        window.requestAnimationFrame(() => {
-          setPhase('visible');
+        rafId1 = window.requestAnimationFrame(() => {
+          rafId2 = window.requestAnimationFrame(() => {
+            setPhase('visible');
+          });
         });
       }, 260);
     }, 2600);
@@ -26,6 +33,8 @@ function AnimatedRoleText({ roles, active }) {
     return () => {
       window.clearInterval(intervalId);
       if (switchTimerId) window.clearTimeout(switchTimerId);
+      if (rafId1) window.cancelAnimationFrame(rafId1);
+      if (rafId2) window.cancelAnimationFrame(rafId2);
     };
   }, [active, roles]);
 
@@ -184,7 +193,7 @@ export function HeroSection({
     <section
       id="home"
       aria-hidden={!isVisible}
-      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-11 py-20 transition-[opacity,transform] duration-300 ease-out sm:px-16 sm:py-24 md:px-20 lg:px-24 ${
+      className={`absolute inset-0 z-10 flex h-full w-full flex-col items-center justify-center px-11 py-20 transition-[opacity,scale] duration-300 ease-out sm:px-16 sm:py-24 md:px-20 lg:px-24 ${
         isVisible
           ? 'opacity-100 scale-100'
           : 'pointer-events-none opacity-0 scale-[0.97]'
@@ -212,7 +221,7 @@ export function HeroSection({
         <div className="inline-flex max-w-full flex-col items-start">
           {greeting && (
             <p
-              className={`mb-2 pl-0.5 font-sans text-sm font-medium tracking-[0.12em] text-violet-100 transition-[opacity,transform] duration-500 ease-out sm:mb-3 sm:text-base ${
+              className={`mb-2 pl-0.5 font-sans text-sm font-medium tracking-[0.12em] text-violet-100 transition-[opacity,translate] duration-500 ease-out sm:mb-3 sm:text-base ${
                 heroReady
                   ? 'translate-y-0 opacity-100'
                   : '-translate-y-2 opacity-0 pointer-events-none'
@@ -311,7 +320,7 @@ export function HeroSection({
         {/* Animated roles / roleTitle, optional tagline, and centered CTA buttons */}
         {(roles?.length > 0 || roleTitle || tagline || actionButtons.length > 0) && (
           <div
-            className={`mt-5 max-w-xl px-2 transition-[opacity,transform] duration-500 sm:mt-7 sm:max-w-2xl ${
+            className={`mt-5 max-w-xl px-2 transition-[opacity,translate] duration-500 sm:mt-7 sm:max-w-2xl ${
               heroReady
                 ? 'translate-y-0 opacity-100'
                 : 'translate-y-4 opacity-0 pointer-events-none'

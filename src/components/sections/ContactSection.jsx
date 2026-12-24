@@ -20,13 +20,31 @@ export function ContactSection({ sectionMeta, contactData }) {
 
   const handleCopyEmail = async () => {
     if (!contactData?.email) return;
+    let copiedOk = false;
+
     try {
       await navigator.clipboard.writeText(contactData.email);
+      copiedOk = true;
+    } catch {
+      try {
+        const helper = document.createElement('textarea');
+        helper.value = contactData.email;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        copiedOk = document.execCommand('copy');
+        document.body.removeChild(helper);
+      } catch {
+        copiedOk = false;
+      }
+    }
+
+    if (copiedOk) {
       setCopied(true);
       if (copyTimerRef.current) window.clearTimeout(copyTimerRef.current);
       copyTimerRef.current = window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback: ignore if clipboard access is blocked
     }
   };
 
