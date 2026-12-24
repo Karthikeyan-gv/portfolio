@@ -212,3 +212,22 @@
     0 0 26px rgba(168, 85, 247, 0.68),
     inset 0 1px 0 rgba(216, 180, 254, 0.42);
 }
+
+/* Home Perimeter Navigation Hover Effect (smooth center scale + purple glow, zero layout shift) */
+.nav-edge-link {
+  scale: 1;
+  transition-property: scale, color, text-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-edge-link:hover,
+.nav-edge-link:focus-visible {
+  scale: 1.12;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(192, 132, 252, 0.9);
+}
+
+.nav-edge-link:active {
+  scale: 1.04;
+}

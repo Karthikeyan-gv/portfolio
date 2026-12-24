@@ -1,12 +1,12 @@
 const SLIDE_TRANSITION =
-  'transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease-out, color 200ms ease';
+  'transform 680ms cubic-bezier(0.16, 1, 0.3, 1), opacity 220ms ease-out, scale 200ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease, text-shadow 200ms ease';
 
 function getEdgeStyle(visible, hiddenTransform, delayMs = 0) {
   return {
     transform: visible ? 'translate3d(0, 0, 0)' : hiddenTransform,
     opacity: visible ? 1 : 0,
     transition: SLIDE_TRANSITION,
-    transitionDelay: visible && delayMs ? `${delayMs}ms` : '0ms',
+    transitionDelay: visible && delayMs ? `${delayMs}ms, ${delayMs}ms, 0ms, 0ms, 0ms` : '0ms',
   };
 }
 
@@ -46,7 +46,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(leftTop.id)}
             style={getEdgeStyle(visible, 'translate3d(-88px, 0, 0)')}
-            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -62,7 +62,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(leftBottom.id)}
             style={getEdgeStyle(visible, 'translate3d(-88px, 0, 0)', 80)}
-            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -81,7 +81,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(rightTop.id)}
             style={getEdgeStyle(visible, 'translate3d(88px, 0, 0)')}
-            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -97,7 +97,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(rightBottom.id)}
             style={getEdgeStyle(visible, 'translate3d(88px, 0, 0)', 80)}
-            className={`cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-1.5 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -119,7 +119,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(bottomLeft.id)}
             style={getEdgeStyle(visible, 'translate3d(0, 88px, 0)')}
-            className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >
@@ -133,7 +133,7 @@ export function FloatingNav({ sections = [], visible, onNavigate }) {
             tabIndex={visible ? 0 : -1}
             onClick={() => handleNavigate(bottomRight.id)}
             style={getEdgeStyle(visible, 'translate3d(0, 88px, 0)', 80)}
-            className={`cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
+            className={`nav-edge-link cursor-pointer px-3 py-2 text-sm font-medium tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px] ${
               visible ? 'pointer-events-auto' : 'pointer-events-none'
             }`}
           >

@@ -169,7 +169,7 @@ export function TopBar({
                 href={`#${action.id}`}
                 tabIndex={showHomeNav ? 0 : -1}
                 onClick={(e) => handleNavClick(e, action.id)}
-                className="px-2 py-1 text-sm font-medium whitespace-nowrap tracking-[0.12em] text-white/95 transition-colors duration-200 hover:text-white active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px]"
+                className="nav-edge-link px-2 py-1 text-sm font-medium whitespace-nowrap tracking-[0.12em] text-white/95 active:text-violet-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 md:text-base lg:text-[17px]"
               >
                 {action.shortLabel || action.title}
               </a>
